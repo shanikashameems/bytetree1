@@ -9,37 +9,25 @@
   const delay = ms => new Promise(resolve => window.setTimeout(resolve, ms));
   const greeting = document.getElementById("loader-greeting");
 
-  // Welcome sequence: one greeting at a time, with no language labels.
+  // A compact welcome through familiar greetings from across India.
   const greetings = [
     "Hello.",
     "Namaskaram.",
     "Vanakkam.",
-    "Nomoskar.",
-    "Nomoshkar.",
-    "Khulumbai.",
-    "Namaste.",
-    "Namaskar.",
     "Namaste.",
     "Namaskara.",
-    "Aadaab.",
-    "Namaskar.",
-    "Pranaam.",
-    "Khurumjari.",
-    "Namaskar.",
-    "Namaste.",
-    "Namaskar.",
+    "Nomoskar.",
+    "Nomoshkar.",
     "Sat Sri Akal.",
-    "Namaste.",
     "Johar.",
     "Salaam.",
-    "Namaskaram.",
     "Aadaab."
   ];
 
   const showGreeting = async (text, animate = true) => {
     if (!greeting) return;
     if (animate && !reducedMotion) greeting.classList.add("is-changing");
-    await delay(reducedMotion ? 0 : 130);
+    await delay(reducedMotion ? 0 : 65);
     greeting.textContent = text;
     greeting.classList.remove("is-changing");
   };
@@ -48,7 +36,7 @@
     if (!greeting) return;
     for (let index = 0; index < greetings.length; index += 1) {
       await showGreeting(greetings[index], index > 0);
-      await delay(reducedMotion ? 150 : 210);
+      await delay(reducedMotion ? 125 : 115);
     }
   };
 
@@ -56,12 +44,12 @@
     if (document.readyState !== "complete") {
       await Promise.race([
         new Promise(resolve => window.addEventListener("load", resolve, { once: true })),
-        delay(6000)
+        delay(1200)
       ]);
     }
 
     if (document.fonts?.ready) {
-      await Promise.race([document.fonts.ready, delay(1200)]);
+      await Promise.race([document.fonts.ready, delay(300)]);
     }
   };
 
@@ -71,7 +59,7 @@
 
     if (loader) {
       loader.classList.add("is-leaving");
-      window.setTimeout(() => loader.remove(), 850);
+      window.setTimeout(() => loader.remove(), 320);
     }
 
     document.body.classList.remove("is-loading");
@@ -79,7 +67,11 @@
 
   const startLoader = async () => {
     document.body.classList.add("is-loading");
-    await Promise.all([waitForDocument(), runGreetingSequence()]);
+    await Promise.all([
+      waitForDocument(),
+      runGreetingSequence(),
+      delay(2550)
+    ]);
     finishLoader();
   };
 
