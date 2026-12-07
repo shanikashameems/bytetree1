@@ -150,35 +150,9 @@
     loader.classList.add("is-leaving");
     document.body.classList.remove("is-loading");
     window.setTimeout(() => loader.remove(), 1000);
-    try {
-      sessionStorage.setItem("bytetree-loader-seen", "1");
-    } catch (_) {
-      // The preloader still works if session storage is unavailable.
-    }
   };
 
   const startLoader = async () => {
-    if (!loader) {
-      try { await setVideoSourceFromFetch(); } catch (error) { console.warn(error); }
-      await waitForDocument();
-      document.body.classList.remove("is-loading");
-      return;
-    }
-
-    let alreadySeen = false;
-    try {
-      alreadySeen = sessionStorage.getItem("bytetree-loader-seen") === "1";
-    } catch (_) {
-      // Storage can be blocked in private browsing.
-    }
-
-    if (alreadySeen) {
-      loader.remove();
-      document.body.classList.remove("is-loading");
-      try { await setVideoSourceFromFetch(); } catch (error) { console.warn(error); }
-      return;
-    }
-
     document.body.classList.add("is-loading");
 
     const videoTask = setVideoSourceFromFetch().catch(error => {
