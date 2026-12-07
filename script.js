@@ -10,83 +10,100 @@
   const loaderStatus = document.getElementById("loader-status");
   const sequenceSection = document.querySelector(".hero-sequence");
   const heroStage = sequenceSection?.querySelector(".hero");
-  const canvas = document.getElementById("hero-sequence-canvas");
-  const context = canvas?.getContext("2d", { alpha: false, desynchronized: true });
+  const sequenceVideo = document.getElementById("hero-sequence-video");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const FRAME_COUNT = 117;
-  const FRAME_DIRECTORY = "assets/scroll-frames/";
-  const frames = new Array(FRAME_COUNT).fill(null);
-  const frameReady = new Array(FRAME_COUNT).fill(false);
+  const VIDEO_PATH = "assets/hero-sequence.mp4";
   const CIRCUMFERENCE = 2 * Math.PI * 51;
-  let framesLoaded = 0;
-  let framesFailed = 0;
-  let frameProgress = 0;
-  let currentFrame = -1;
-  let resizeTicking = false;
   let scrollTicking = false;
+  let lastTargetTime = -1;
+  let videoObjectUrl = null;
 
   const delay = ms => new Promise(resolve => window.setTimeout(resolve, ms));
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
-  const updateLoaderProgress = () => {
-    if (!loaderRing) return;
-    const ratio = framesLoaded / FRAME_COUNT;
-    loaderRing.style.strokeDashoffset = String(CIRCUMFERENCE * (1 - ratio));
-    if (loaderPercent) loaderPercent.textContent = Math.round(ratio * 100) + "%";
+  const updateLoaderProgress = ratio => {
+    const value = clamp(ratio, 0, 1);
+    if (loaderRing) loaderRing.style.strokeDashoffset = String(CIRCUMFERENCE * (1 - value));
+    if (loaderPercent) loaderPercent.textContent = Math.round(value * 100) + "%";
   };
 
-  const makeFrameUrl = index => {
-    const number = String(index + 1).padStart(3, "0");
-    return new URL(FRAME_DIRECTORY + "frame-" + number + ".webp", document.baseURI).href;
-  };
-
-  const loadOneFrame = index => new Promise(resolve => {
-    const image = new Image();
-    image.decoding = "async";
-    image.onload = async () => {
-      try {
-        if (image.decode) await image.decode();
-      } catch (_) {
-        // onload already confirms the image can be drawn.
-      }
-      frames[index] = image;
-      frameReady[index] = true;
-      framesLoaded += 1;
-      updateLoaderProgress();
-      if (index === 0) scheduleSequenceRender();
-      resolve();
-    };
-    image.onerror = () => {
-      framesFailed += 1;
-      framesLoaded += 1;
-      updateLoaderProgress();
-      resolve();
-    };
-    image.src = makeFrameUrl(index);
-  });
-
-  const preloadSequence = async () => {
-    if (!canvas || !context) return;
+  const setVideoSourceFromFetch = async () => {
+    if (!sequenceVideo) return false;
     if (loaderStatus) loaderStatus.textContent = "LOADING THE VISUAL SEQUENCE";
-    const concurrency = 10;
-    for (let start = 0; start < FRAME_COUNT; start += concurrency) {
-      const batch = [];
-      for (let index = start; index < Math.min(start + concurrency, FRAME_COUNT); index += 1) {
-        batch.push(loadOneFrame(index));
+
+    const url = new URL(VIDEO_PATH, document.baseURI);
+    const response = await fetch(url.href, { cache: "force-cache" });
+    if (!response.ok) {
+      throw new Error("Hero sequence request failed: " + response.status);
+    }
+
+    const totalBytes = Number(response.headers.get("content-length")) || 0;
+    let receivedBytes = 0;
+    const chunks = [];
+
+    if (response.body?.getReader) {
+      const reader = response.body.getReader();
+      while (true) {
+        const result = await reader.read();
+        if (result.done) break;
+        if (result.value) {
+          chunks.push(result.value);
+          receivedBytes += result.value.byteLength;
+          if (totalBytes > 0) {
+            updateLoaderProgress(receivedBytes / totalBytes);
+          } else {
+            updateLoaderProgress(Math.min(.94, .12 + receivedBytes / (2 * 1024 * 1024)));
+          }
+        }
       }
-      await Promise.all(batch);
+    } else {
+      const blobPart = await response.blob();
+      chunks.push(blobPart);
+      receivedBytes = blobPart.size;
+      updateLoaderProgress(.96);
     }
-    if (framesFailed > 0) {
-      console.warn("ByteTree scroll sequence: " + framesFailed + " frame(s) could not be loaded. Add the supplied WebP frame bundle under assets/scroll-frames/.");
-    }
-    if (loaderStatus) loaderStatus.textContent = framesFailed ? "FINISHING YOUR EXPERIENCE" : "VISUAL SEQUENCE READY";
-    scheduleSequenceRender();
+
+    const videoBlob = new Blob(chunks, { type: "video/mp4" });
+    videoObjectUrl = URL.createObjectURL(videoBlob);
+    sequenceVideo.src = videoObjectUrl;
+    sequenceVideo.preload = "auto";
+    sequenceVideo.muted = true;
+    sequenceVideo.playsInline = true;
+    sequenceVideo.load();
+
+    await new Promise((resolve, reject) => {
+      const onReady = () => {
+        cleanup();
+        resolve();
+      };
+      const onError = () => {
+        cleanup();
+        reject(new Error("The hero video could not be decoded."));
+      };
+      const cleanup = () => {
+        sequenceVideo.removeEventListener("loadeddata", onReady);
+        sequenceVideo.removeEventListener("error", onError);
+      };
+
+      if (sequenceVideo.readyState >= 2) {
+        resolve();
+        return;
+      }
+      sequenceVideo.addEventListener("loadeddata", onReady, { once: true });
+      sequenceVideo.addEventListener("error", onError, { once: true });
+    });
+
+    sequenceVideo.pause();
+    try { sequenceVideo.currentTime = 0; } catch (_) {}
+    updateLoaderProgress(1);
+    if (loaderStatus) loaderStatus.textContent = "VISUAL SEQUENCE READY";
+    return true;
   };
 
-  const runGreetings = async () => {
+  const runGreetingSequence = async () => {
     if (!greeting) return;
-    const words = [
+    const greetings = [
       "Hello.",
       "Bonjour.",
       "Vanakkam.",
@@ -97,18 +114,17 @@
       "Swagatam."
     ];
 
-    greeting.textContent = words[0];
-
+    greeting.textContent = greetings[0];
     if (reducedMotion) {
       await delay(500);
       return;
     }
 
-    for (let index = 1; index < words.length; index += 1) {
+    for (let index = 1; index < greetings.length; index += 1) {
       await delay(330);
       greeting.classList.add("is-changing");
       await delay(150);
-      greeting.textContent = words[index];
+      greeting.textContent = greetings[index];
       greeting.classList.remove("is-changing");
     }
     await delay(340);
@@ -127,110 +143,82 @@
   };
 
   const finishLoader = () => {
-    if (!loader) return;
+    if (!loader) {
+      document.body.classList.remove("is-loading");
+      return;
+    }
     loader.classList.add("is-leaving");
     document.body.classList.remove("is-loading");
     window.setTimeout(() => loader.remove(), 1000);
     try {
       sessionStorage.setItem("bytetree-loader-seen", "1");
     } catch (_) {
-      // The transition still works when storage is unavailable.
+      // The preloader still works if session storage is unavailable.
     }
   };
 
   const startLoader = async () => {
     if (!loader) {
+      try { await setVideoSourceFromFetch(); } catch (error) { console.warn(error); }
+      await waitForDocument();
       document.body.classList.remove("is-loading");
-      await Promise.all([preloadSequence(), waitForDocument()]);
       return;
     }
 
-    let seen = false;
+    let alreadySeen = false;
     try {
-      seen = sessionStorage.getItem("bytetree-loader-seen") === "1";
+      alreadySeen = sessionStorage.getItem("bytetree-loader-seen") === "1";
     } catch (_) {
       // Storage can be blocked in private browsing.
     }
 
-    if (seen) {
+    if (alreadySeen) {
       loader.remove();
       document.body.classList.remove("is-loading");
-      preloadSequence();
+      try { await setVideoSourceFromFetch(); } catch (error) { console.warn(error); }
       return;
     }
 
     document.body.classList.add("is-loading");
-    const sequenceTask = preloadSequence();
-    const greetingTask = runGreetings();
-    const documentTask = waitForDocument();
-    await Promise.all([sequenceTask, greetingTask, documentTask]);
+
+    const videoTask = setVideoSourceFromFetch().catch(error => {
+      console.warn("ByteTree hero sequence is not available yet. Add assets/hero-sequence.mp4 from the supplied asset bundle.", error);
+      updateLoaderProgress(1);
+      if (loaderStatus) loaderStatus.textContent = "PREPARING YOUR EXPERIENCE";
+      return false;
+    });
+
+    await Promise.all([videoTask, runGreetingSequence(), waitForDocument()]);
     finishLoader();
+    scheduleVideoFrame();
   };
 
-  const resizeCanvas = () => {
-    if (!canvas || !heroStage) return;
-    const rect = heroStage.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.6);
-    const width = Math.max(1, Math.round(rect.width * dpr));
-    const height = Math.max(1, Math.round(rect.height * dpr));
-    if (canvas.width !== width || canvas.height !== height) {
-      canvas.width = width;
-      canvas.height = height;
-      scheduleSequenceRender();
-    }
-  };
-
-  const getScrollFrame = () => {
+  const scrollProgress = () => {
     if (!sequenceSection || !heroStage || reducedMotion) return 0;
     const rect = sequenceSection.getBoundingClientRect();
-    const scrollRange = Math.max(1, sequenceSection.offsetHeight - heroStage.offsetHeight);
-    const value = clamp(-rect.top / scrollRange, 0, 1);
-    frameProgress = value;
-    return Math.round(value * (FRAME_COUNT - 1));
+    const range = Math.max(1, sequenceSection.offsetHeight - heroStage.offsetHeight);
+    return clamp(-rect.top / range, 0, 1);
   };
 
-  const nearestLoadedFrame = wanted => {
-    if (frameReady[wanted]) return wanted;
-    for (let distance = 1; distance < FRAME_COUNT; distance += 1) {
-      const before = wanted - distance;
-      const after = wanted + distance;
-      if (before >= 0 && frameReady[before]) return before;
-      if (after < FRAME_COUNT && frameReady[after]) return after;
+  const scrubVideo = () => {
+    if (!sequenceVideo || !Number.isFinite(sequenceVideo.duration) || sequenceVideo.duration <= 0) return;
+    const progress = scrollProgress();
+    const target = progress * Math.max(0, sequenceVideo.duration - (1 / 30));
+    if (Math.abs(target - sequenceVideo.currentTime) < .018) return;
+    if (Math.abs(target - lastTargetTime) < .008) return;
+    lastTargetTime = target;
+    try {
+      sequenceVideo.currentTime = target;
+    } catch (_) {
+      // Metadata may not be ready yet; loadedmetadata schedules a fresh update.
     }
-    return -1;
   };
 
-  const drawCover = image => {
-    if (!canvas || !context || !image) return;
-    const cw = canvas.width;
-    const ch = canvas.height;
-    const iw = image.naturalWidth;
-    const ih = image.naturalHeight;
-    if (!iw || !ih) return;
-    const scale = Math.max(cw / iw, ch / ih);
-    const width = iw * scale;
-    const height = ih * scale;
-    const x = (cw - width) / 2;
-    const y = (ch - height) / 2;
-    context.clearRect(0, 0, cw, ch);
-    context.drawImage(image, x, y, width, height);
-  };
-
-  const renderSequence = () => {
-    if (!canvas || !context) return;
-    resizeCanvas();
-    const wanted = getScrollFrame();
-    const available = nearestLoadedFrame(wanted);
-    if (available < 0 || available === currentFrame) return;
-    drawCover(frames[available]);
-    currentFrame = available;
-  };
-
-  function scheduleSequenceRender() {
+  function scheduleVideoFrame() {
     if (scrollTicking) return;
     scrollTicking = true;
     window.requestAnimationFrame(() => {
-      renderSequence();
+      scrubVideo();
       scrollTicking = false;
     });
   }
@@ -241,7 +229,7 @@
       progressBar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + "%";
     }
     if (header) header.classList.toggle("scrolled", window.scrollY > 28);
-    scheduleSequenceRender();
+    scheduleVideoFrame();
   };
 
   const closeMenu = () => {
@@ -298,17 +286,15 @@
   if (year) year.textContent = new Date().getFullYear();
 
   window.addEventListener("scroll", updatePageScroll, { passive: true });
-  window.addEventListener("resize", () => {
-    if (!resizeTicking) {
-      resizeTicking = true;
-      window.requestAnimationFrame(() => {
-        resizeCanvas();
-        renderSequence();
-        resizeTicking = false;
-      });
-    }
-  }, { passive: true });
+  window.addEventListener("resize", scheduleVideoFrame, { passive: true });
+  if (sequenceVideo) {
+    sequenceVideo.addEventListener("loadedmetadata", scheduleVideoFrame);
+    sequenceVideo.addEventListener("seeked", () => {
+      if (Math.abs(scrollProgress() * sequenceVideo.duration - sequenceVideo.currentTime) > .04) {
+        scheduleVideoFrame();
+      }
+    });
+  }
 
-  resizeCanvas();
   startLoader();
 })();
