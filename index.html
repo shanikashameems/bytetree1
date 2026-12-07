@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#071c36">
+  <meta name="theme-color" content="#003399">
   <meta name="description" content="ByteTree partners with institutions, empowers students and creates opportunities through practical technology education, innovation and collaborative learning.">
   <meta property="og:title" content="ByteTree | Building Technology. Empowering People.">
   <meta property="og:description" content="A technology and learning partner for institutions and the next generation of builders.">
@@ -11,9 +11,9 @@
   <meta property="og:image" content="assets/albyte-hero.webp">
   <title>ByteTree | Building Technology. Empowering People.</title>
   <link rel="icon" href="assets/logo.webp" type="image/webp">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preload" as="image" href="assets/albyte-somersault-sprite.webp"><link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -58,9 +58,7 @@
         </div>
         <div class="hero-art" data-parallax>
           <div class="art-label"><span class="art-label-dot"></span> Meet Albyte</div>
-          <div class="art-frame">
-            <img src="assets/albyte-hero.webp" alt="Albyte, ByteTree's turquoise mascot, welcoming visitors" fetchpriority="high" width="600" height="338">
-            <div class="art-frame-shine" aria-hidden="true"></div>
+          <div class="albyte-stage"><canvas class="albyte-scroll-canvas" width="640" height="640" role="img" aria-label="Albyte performs a forward somersault as you scroll"></canvas><span class="albyte-scroll-hint">SCROLL TO FLIP <span aria-hidden="true">↓</span></span></div>
           </div>
           <div class="art-caption"><span>Curiosity looks good on you.</span><span class="caption-index">BT / 001</span></div>
         </div>
