@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#003399">
+  <meta name="theme-color" content="#1746d1">
   <meta name="description" content="ByteTree partners with institutions, empowers students and creates opportunities through practical technology education, innovation and collaborative learning.">
   <meta property="og:title" content="ByteTree | Building Technology. Empowering People.">
   <meta property="og:description" content="A technology and learning partner for institutions and the next generation of builders.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/albyte-full.webp">
+  <meta property="og:image" content="assets/logo.webp">
   <title>ByteTree | Building Technology. Empowering People.</title>
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,12 +19,20 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="language-loader" id="language-loader" role="status" aria-live="polite" aria-label="Loading ByteTree">
+    <div class="loader-center">
+      <div class="greeting-ring" aria-hidden="true"><span class="ring-track"></span><span class="ring-progress"></span><span class="ring-point"></span></div>
+      <p class="loader-greeting" id="loader-greeting">Hello.</p>
+      <span class="loader-caption">A world of ideas. A world of possibilities.</span>
+    </div>
+    <span class="loader-wordmark">BYTETREE<span>.</span></span>
+  </div>
+
 
   <header class="site-header" id="top">
     <nav class="nav-shell" aria-label="Main navigation">
       <a class="brand" href="#top" aria-label="ByteTree home">
-        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="square" stroke-linejoin="miter"><path d="M32 5 41 14 32 23 23 14 32 5Z"/><path d="m18 22 14 14 14-14"/><path d="m11 31 21 21 21-21"/><path d="m18 40 14 14 14-14"/><path d="M32 44v16"/></g></svg>
-        <span class="brand-word">BYTE TREE<span>.in</span></span>
+        <img src="assets/logo.webp" alt="ByteTree" width="140" height="42">
       </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation">
         <span></span><span></span>
@@ -41,14 +49,14 @@
   </header>
 
   <main id="main">
-    <section class="hero section-dark" id="home">
+    <section class="hero section-dark" id="home" aria-labelledby="hero-title">
       <div class="hero-orbit orbit-one" aria-hidden="true"></div>
       <div class="hero-orbit orbit-two" aria-hidden="true"></div>
       <div class="hero-grid" aria-hidden="true"></div>
-      <div class="hero-inner">
+      <div class="hero-inner hero-inner-minimal">
         <div class="hero-copy">
           <p class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span> Technology · Education · Partnerships</p>
-          <h1>Building<br><span class="type-accent">Technology.</span><br>Empowering<br>People<span class="cyan-period">.</span></h1>
+          <h1 id="hero-title">Building<br><span class="type-accent">Technology.</span><br>Empowering<br>People<span class="cyan-period">.</span></h1>
           <p class="hero-description">We partner with institutions, empower students and create opportunities through practical technology education, innovation and collaborative learning.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#what">Explore our ecosystem <span aria-hidden="true">↘</span></a>
@@ -56,13 +64,12 @@
           </div>
           <div class="hero-note"><span class="note-line"></span><span>Learn together. Build boldly. Grow continuously.</span></div>
         </div>
-        <div class="hero-art">
-          <div class="art-label"><span class="art-label-dot"></span> Meet Albyte</div>
-          <div class="albyte-stage">
-            <img class="albyte-scroll-img" src="assets/albyte-full.webp" alt="Albyte, ByteTree's turquoise 3D mascot" width="430" height="645" fetchpriority="high">
-            <span class="albyte-scroll-hint">SCROLL TO FLIP <span aria-hidden="true">↓</span></span>
-          </div>
-          <div class="art-caption"><span>Curiosity looks good on you.</span><span class="caption-index">BT / 001</span></div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-visual-orb orb-a"></div>
+          <div class="hero-visual-orb orb-b"></div>
+          <div class="hero-visual-core"><span class="core-glyph">B</span></div>
+          <span class="visual-coordinate coordinate-top">BT / 001</span>
+          <span class="visual-coordinate coordinate-bottom">IDEAS INTO IMPACT</span>
         </div>
       </div>
       <div class="hero-bottom"><span>Scroll to explore</span><span class="scroll-line"></span><span class="hero-bottom-right">Built for what comes next</span></div>
@@ -206,14 +213,14 @@
       <div class="closing-grid" aria-hidden="true"></div>
       <div class="closing-inner">
         <div class="closing-copy reveal"><p class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span> THE NEXT STEP STARTS HERE</p><h2>Let's build<br>something that<br><em>matters.</em></h2><p>Whether you're an institution looking for a technology partner or a learner ready to develop new skills, ByteTree is where your journey begins.</p><div class="closing-actions"><a class="button button-primary" href="#partnership">Partner with us <span aria-hidden="true">↗</span></a><a class="button button-quiet" href="#academy">Explore courses <span aria-hidden="true">↘</span></a></div></div>
-        <div class="closing-art reveal"><div class="closing-glow"></div><img src="assets/albyte-full.webp" alt="Albyte standing confidently in a ByteTree shirt" loading="lazy" width="320" height="480"><span class="closing-art-note">Curiosity is<br>the beginning.</span></div>
+        <div class="closing-art closing-art-abstract reveal" aria-hidden="true"><div class="closing-glow"></div><div class="closing-mark">B<span>.</span></div><span class="closing-art-note">Curiosity is<br>the beginning.</span></div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="footer-main">
-      <a class="brand brand-footer" href="#top"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="square" stroke-linejoin="miter"><path d="M32 5 41 14 32 23 23 14 32 5Z"/><path d="m18 22 14 14 14-14"/><path d="m11 31 21 21 21-21"/><path d="m18 40 14 14 14-14"/><path d="M32 44v16"/></g></svg><span class="brand-word">BYTE TREE<span>.in</span></span></a>
+      <a class="brand brand-footer" href="#top"><img src="assets/logo.webp" alt="ByteTree" width="140" height="42"></a>
       <p class="footer-statement">A technology and learning partner, helping institutions and students turn potential into practice.</p>
       <div class="footer-links"><div><span class="footer-label">EXPLORE</span><a href="#what">About ByteTree</a><a href="#ecosystem">Campus ecosystem</a><a href="#academy">Academy</a><a href="#experiences">Experiences</a></div><div><span class="footer-label">CONNECT</span><a href="#people">People & careers</a><a href="#contact">Partner with us</a><a href="#contact">Contact</a></div></div>
     </div>
