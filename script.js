@@ -7,6 +7,52 @@
 
   let loaderFinished = false;
   const delay = ms => new Promise(resolve => window.setTimeout(resolve, ms));
+  const greeting = document.getElementById("loader-greeting");
+  const languageLabel = document.getElementById("loader-language");
+
+  // One warm welcome from English, followed by greetings from all 22 scheduled Indian languages.
+  const greetings = [
+    { language: "ENGLISH", text: "Hello." },
+    { language: "MALAYALAM", text: "Namaskaram." },
+    { language: "TAMIL", text: "Vanakkam." },
+    { language: "ASSAMESE", text: "Nomoskar." },
+    { language: "BENGALI", text: "Nomoshkar." },
+    { language: "BODO", text: "Khulumbai." },
+    { language: "DOGRI", text: "Namaste." },
+    { language: "GUJARATI", text: "Namaskar." },
+    { language: "HINDI", text: "Namaste." },
+    { language: "KANNADA", text: "Namaskara." },
+    { language: "KASHMIRI", text: "Aadaab." },
+    { language: "KONKANI", text: "Namaskar." },
+    { language: "MAITHILI", text: "Pranaam." },
+    { language: "MANIPURI", text: "Khurumjari." },
+    { language: "MARATHI", text: "Namaskar." },
+    { language: "NEPALI", text: "Namaste." },
+    { language: "ODIA", text: "Namaskar." },
+    { language: "PUNJABI", text: "Sat Sri Akal." },
+    { language: "SANSKRIT", text: "Namaste." },
+    { language: "SANTALI", text: "Johar." },
+    { language: "SINDHI", text: "Salaam." },
+    { language: "TELUGU", text: "Namaskaram." },
+    { language: "URDU", text: "Aadaab." }
+  ];
+
+  const showGreeting = async (item, animate = true) => {
+    if (!greeting || !languageLabel) return;
+    if (animate && !reducedMotion) greeting.classList.add("is-changing");
+    await delay(110);
+    greeting.textContent = item.text;
+    languageLabel.textContent = item.language;
+    greeting.classList.remove("is-changing");
+  };
+
+  const runGreetingSequence = async () => {
+    if (!greeting || !languageLabel) return;
+    for (let index = 0; index < greetings.length; index += 1) {
+      await showGreeting(greetings[index], index > 0);
+      await delay(180);
+    }
+  };
 
   const waitForDocument = async () => {
     if (document.readyState !== "complete") {
@@ -35,8 +81,7 @@
 
   const startLoader = async () => {
     document.body.classList.add("is-loading");
-    const minimumDisplay = delay(reducedMotion ? 450 : 1050);
-    await Promise.all([waitForDocument(), minimumDisplay]);
+    await Promise.all([waitForDocument(), runGreetingSequence()]);
     finishLoader();
   };
 
