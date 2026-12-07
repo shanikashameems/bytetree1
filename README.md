@@ -1,6 +1,6 @@
 # ByteTree website
 
-A premium ByteTree website served by a Node.js/Express application. The homepage includes a circular multilingual loading screen and a scroll-controlled video sequence.
+A premium ByteTree website served by Node.js and Express. The homepage includes a multilingual circular preloader and a scroll-controlled hero video assembled from the supplied 117-frame sequence.
 
 ## Requirements
 
@@ -16,41 +16,45 @@ npm run dev
 
 Open http://localhost:3000.
 
-For a production start:
+For a normal start:
 
 ```bash
 npm start
 ```
 
-The Express server serves the site and its assets from the repository root. The front end is rendered by the browser using HTML, CSS and JavaScript; Node.js runs the server and serves the application.
+The Express server serves the website and static assets from the repository root. The browser front end uses HTML, CSS and JavaScript; Node.js runs the web server.
 
-## Homepage scroll animation asset
+## Homepage scroll animation
 
-The hero uses the provided 117-frame sequence converted into one 3.9-second, 30 fps H.264 MP4. Scroll position controls the paused video's playback time.
+The hero uses the supplied 117-frame sequence encoded as a compact H.264 MP4. The browser assembles the video from the ordered Base64 text segments in:
 
-Download the prepared asset ZIP and extract it into the repository root, merging its `assets/` folder with the existing one.
+`assets/hero-video-parts/`
 
-Required files:
+The script then decodes the video and maps page scroll progress to the video's current time. The hero is pinned while the sequence plays through on scroll.
 
-- `assets/hero-sequence.mp4`
-- `assets/hero-poster.webp`
+No manual video extraction is needed. Keep all part files in place and preserve their names.
 
-The circular preloader tracks the MP4 download progress and cycles through Hello, Bonjour, Vanakkam, Namaskaram, Namaste, Sat Sri Akal, Adaab and Swagatam. When the experience is ready, the loading screen wipes upward to reveal the homepage.
+## Loading experience
+
+The cobalt-blue preloader:
+- Cycles through Hello, Bonjour, Vanakkam, Namaskaram, Namaste, Sat Sri Akal, Adaab and Swagatam.
+- Shows an outer rotating circular arc and an inner circular progress ring.
+- Updates the percentage using video-download bytes, greeting progress and page/font readiness.
+- Wipes upward to reveal the homepage after the required assets and intro sequence are ready.
 
 ## Project structure
 
-- `index.html` — homepage structure and SEO metadata
-- `styles.css` — cobalt/ivory brand system, responsive layouts, preloader and sticky hero styling
-- `script.js` — video download progress, greeting sequence, scroll-to-time control, navigation and reveal effects
+- `index.html` — homepage structure and metadata
+- `styles.css` — cobalt/ivory identity, responsive layouts, preloader and scroll-stage styling
+- `script.js` — video assembly, download progress, scroll-to-time scrubbing, navigation and reveal effects
 - `server.js` — Node.js Express server
-- `package.json` — runtime dependencies and scripts
+- `package.json` — scripts and dependencies
 - `assets/logo.webp` — supplied ByteTree logo
-- `assets/hero-sequence.mp4` — scroll-controlled hero video (add from supplied asset ZIP)
-- `assets/hero-poster.webp` — hero poster image (add from supplied asset ZIP)
+- `assets/hero-video-parts/` — ordered video data segments used by the hero
 
 ## Before public launch
 
 - Confirm official contact details and social links.
 - Connect partnership and course CTAs to real forms or inbox destinations.
-- Add confirmed team profiles and approved campus photography.
+- Add approved team profiles and campus photography.
 - Review legal/privacy requirements.
