@@ -27,7 +27,7 @@ app.use(express.static(ROOT, {
   setHeaders(res, filePath) {
     if (filePath.endsWith(".html")) {
       res.setHeader("Cache-Control", "no-cache");
-    } else if (filePath.includes(path.sep + "scroll-frames" + path.sep)) {
+    } else if (filePath.endsWith(path.sep + "hero-sequence.mp4") || filePath.endsWith(path.sep + "hero-poster.webp")) {
       res.setHeader("Cache-Control", "public, max-age=86400");
     } else {
       res.setHeader("Cache-Control", "public, max-age=3600");
