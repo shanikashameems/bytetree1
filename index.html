@@ -21,11 +21,18 @@
   <div class="scroll-progress" aria-hidden="true"></div>
   <div class="language-loader" id="language-loader" role="status" aria-live="polite" aria-label="Loading ByteTree">
     <div class="loader-center">
-      <div class="greeting-ring" aria-hidden="true"><span class="ring-track"></span><span class="ring-progress"></span><span class="ring-point"></span></div>
-      <p class="loader-greeting" id="loader-greeting">Hello.</p>
+      <svg class="loader-ring" viewBox="0 0 120 120" aria-hidden="true">
+        <circle class="loader-ring-track" cx="60" cy="60" r="51"></circle>
+        <circle class="loader-ring-progress" id="loader-ring-progress" cx="60" cy="60" r="51"></circle>
+      </svg>
+      <div class="loader-copy">
+        <p class="loader-greeting" id="loader-greeting">Hello.</p>
+        <span class="loader-percent" id="loader-percent">0%</span>
+      </div>
       <span class="loader-caption">A world of ideas. A world of possibilities.</span>
     </div>
     <span class="loader-wordmark">BYTETREE<span>.</span></span>
+    <span class="loader-status" id="loader-status">PREPARING YOUR EXPERIENCE</span>
   </div>
 
 
@@ -49,30 +56,26 @@
   </header>
 
   <main id="main">
-    <section class="hero section-dark" id="home" aria-labelledby="hero-title">
-      <div class="hero-orbit orbit-one" aria-hidden="true"></div>
-      <div class="hero-orbit orbit-two" aria-hidden="true"></div>
-      <div class="hero-grid" aria-hidden="true"></div>
-      <div class="hero-inner hero-inner-minimal">
-        <div class="hero-copy">
-          <p class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span> Technology · Education · Partnerships</p>
-          <h1 id="hero-title">Building<br><span class="type-accent">Technology.</span><br>Empowering<br>People<span class="cyan-period">.</span></h1>
-          <p class="hero-description">We partner with institutions, empower students and create opportunities through practical technology education, innovation and collaborative learning.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#what">Explore our ecosystem <span aria-hidden="true">↘</span></a>
-            <a class="button button-quiet" href="#contact">Partner with ByteTree <span aria-hidden="true">↗</span></a>
+    <section class="hero-sequence" id="home" aria-label="ByteTree introduction">
+      <div class="hero section-dark" aria-labelledby="hero-title">
+        <canvas class="hero-sequence-canvas" id="hero-sequence-canvas" aria-hidden="true"></canvas>
+        <div class="hero-image-shade" aria-hidden="true"></div>
+        <div class="hero-grid" aria-hidden="true"></div>
+        <div class="hero-inner hero-inner-minimal">
+          <div class="hero-copy">
+            <p class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span> Technology · Education · Partnerships</p>
+            <h1 id="hero-title">Building<br><span class="type-accent">Technology.</span><br>Empowering<br>People<span class="cyan-period">.</span></h1>
+            <p class="hero-description">We partner with institutions, empower students and create opportunities through practical technology education, innovation and collaborative learning.</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#what">Explore our ecosystem <span aria-hidden="true">↘</span></a>
+              <a class="button button-quiet" href="#contact">Partner with ByteTree <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="hero-note"><span class="note-line"></span><span>Learn together. Build boldly. Grow continuously.</span></div>
           </div>
-          <div class="hero-note"><span class="note-line"></span><span>Learn together. Build boldly. Grow continuously.</span></div>
         </div>
-        <div class="hero-visual" aria-hidden="true">
-          <div class="hero-visual-orb orb-a"></div>
-          <div class="hero-visual-orb orb-b"></div>
-          <div class="hero-visual-core"><span class="core-glyph">B</span></div>
-          <span class="visual-coordinate coordinate-top">BT / 001</span>
-          <span class="visual-coordinate coordinate-bottom">IDEAS INTO IMPACT</span>
-        </div>
+        <div class="hero-bottom"><span>Scroll to explore</span><span class="scroll-line"></span><span class="hero-bottom-right">Built for what comes next</span></div>
+        <noscript><p class="hero-no-script">Building Technology. Empowering People.</p></noscript>
       </div>
-      <div class="hero-bottom"><span>Scroll to explore</span><span class="scroll-line"></span><span class="hero-bottom-right">Built for what comes next</span></div>
     </section>
 
     <section class="intro section-ivory section-pad" id="what">
