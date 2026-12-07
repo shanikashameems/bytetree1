@@ -1029,3 +1029,209 @@ body.is-loading { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .loader-center::before { animation: none; }
 }
+
+
+/* bytree.in visual system: cobalt blue and ivory, with cleaner type hierarchy. */
+:root {
+  --navy: #1746d1;
+  --navy-2: #123bb3;
+  --navy-3: #0e318f;
+  --ivory: #f3eee2;
+  --cyan: #f3eee2;
+  --cyan-soft: #f3eee2;
+}
+
+/* The wordmark always has a graceful fallback, while the real logo stays uncropped. */
+.site-header .brand-logo,
+.site-footer .brand-logo {
+  display: block;
+  width: 156px;
+  height: 48px;
+  max-width: none;
+  object-fit: contain;
+  object-position: left center;
+}
+.brand-text-fallback {
+  color: var(--ivory);
+  font: 700 22px/1 "Space Grotesk", sans-serif;
+  letter-spacing: -.065em;
+  white-space: nowrap;
+}
+.brand-text-fallback[hidden] { display: none; }
+.brand-footer .brand-text-fallback { font-size: 20px; }
+
+/* Navbar typography: larger, cleaner and more contemporary. */
+.nav-links {
+  font-family: "Space Grotesk", var(--display);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -.018em;
+  gap: clamp(18px, 2vw, 32px);
+}
+.nav-cta {
+  font-family: "Space Grotesk", var(--display);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -.015em;
+}
+
+/* Keep the complete hero introduction inside one desktop viewport. */
+.hero {
+  height: 100svh;
+  min-height: 0;
+  max-height: 100svh;
+  padding: 108px var(--page-pad) 48px;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+}
+.hero-inner-minimal {
+  height: 100%;
+  min-height: 0;
+  align-content: center;
+  grid-template-columns: minmax(0, 1fr);
+}
+.hero-copy {
+  max-width: 690px;
+  padding-top: 0;
+}
+.hero .eyebrow { margin-bottom: 18px; }
+.hero h1 {
+  max-width: 740px;
+  font-size: clamp(50px, 5.1vw, 80px);
+  line-height: .94;
+  letter-spacing: -.072em;
+  margin-bottom: 20px;
+}
+.hero-description {
+  max-width: 560px;
+  font-size: 14px;
+  line-height: 1.65;
+  margin-bottom: 22px;
+}
+.hero-note { margin-top: 22px; }
+.hero-actions { gap: 10px; }
+.hero .button { height: 48px; }
+
+/* The loader caption sits below the orbit instead of crossing the ring. */
+.loader-caption {
+  bottom: -42px;
+  width: max-content;
+  max-width: 88vw;
+  font-size: 8px;
+  letter-spacing: .14em;
+  line-height: 1.5;
+  text-align: center;
+  white-space: nowrap;
+}
+.loader-wordmark {
+  text-transform: none;
+  font-family: "Space Grotesk", var(--display);
+  letter-spacing: -.025em;
+  font-size: 13px;
+}
+
+/* Contact gets its own balanced, viewport-sized closing scene. */
+.closing {
+  min-height: 100svh;
+  padding: 96px var(--page-pad) 62px;
+  display: flex;
+  align-items: center;
+}
+.closing-inner {
+  width: 100%;
+  gap: 3vw;
+}
+.closing h2 {
+  font-size: clamp(58px, 6.4vw, 90px);
+  line-height: .94;
+  margin-bottom: 22px;
+}
+.closing-copy > p:not(.eyebrow) {
+  font-size: 13px;
+  line-height: 1.7;
+  margin-bottom: 22px;
+}
+.closing-art {
+  height: min(390px, 54svh);
+  min-height: 290px;
+}
+
+/* Keep the logo and all key hero content readable on smaller screens. */
+@media (max-width: 1100px) {
+  .nav-links {
+    gap: 13px;
+    font-size: 12px;
+  }
+  .nav-cta { font-size: 12px; padding: 10px 12px; }
+  .hero h1 { font-size: clamp(50px, 6vw, 70px); }
+}
+@media (max-width: 760px) {
+  .site-header .brand-logo,
+  .site-footer .brand-logo {
+    width: 132px;
+    height: 42px;
+  }
+  .brand-text-fallback { font-size: 20px; }
+  .nav-links {
+    font-family: "Space Grotesk", var(--display);
+    font-size: 24px;
+    gap: 24px;
+  }
+  .nav-cta { font-size: 14px; }
+  .hero {
+    height: 100svh;
+    min-height: 620px;
+    max-height: none;
+    padding: 104px var(--page-pad) 58px;
+  }
+  .hero-inner-minimal { height: 100%; align-content: center; }
+  .hero-copy { max-width: 100%; }
+  .hero .eyebrow { margin-bottom: 14px; font-size: 8px; }
+  .hero h1 {
+    font-size: clamp(43px, 9.2vw, 62px);
+    line-height: .96;
+    margin-bottom: 17px;
+  }
+  .hero-description {
+    max-width: 500px;
+    font-size: 12px;
+    line-height: 1.55;
+    margin-bottom: 17px;
+  }
+  .hero-note { margin-top: 17px; font-size: 9px; }
+  .hero .button { height: 44px; font-size: 11px; }
+  .loader-center { width: 230px; height: 230px; }
+  .loader-caption {
+    bottom: -35px;
+    font-size: 7px;
+    letter-spacing: .10em;
+  }
+  .closing {
+    min-height: 100svh;
+    padding: 92px var(--page-pad) 46px;
+  }
+  .closing-inner { gap: 12px; }
+  .closing h2 { font-size: clamp(48px, 11vw, 66px); margin-bottom: 16px; }
+  .closing-copy > p:not(.eyebrow) { font-size: 12px; margin-bottom: 17px; }
+  .closing-art { height: 210px; min-height: 180px; margin: 0; }
+  .closing-mark { width: min(55%, 190px); font-size: 130px; }
+  .closing-art-note { font-size: 11px; }
+}
+@media (max-width: 420px) {
+  .hero h1 { font-size: 44px; }
+  .hero-description { font-size: 11px; }
+  .hero-actions { gap: 8px; }
+  .hero .button { padding: 0 12px; gap: 10px; }
+  .loader-center { width: 210px; height: 210px; }
+  .loader-caption { bottom: -32px; max-width: 92vw; font-size: 6.5px; }
+}
+@media (max-height: 760px) and (min-width: 761px) {
+  .hero { padding-top: 94px; padding-bottom: 30px; }
+  .hero h1 { font-size: clamp(46px, 4.7vw, 68px); margin-bottom: 14px; }
+  .hero .eyebrow { margin-bottom: 12px; }
+  .hero-description { font-size: 13px; margin-bottom: 14px; }
+  .hero-note { margin-top: 14px; }
+  .closing { padding-top: 84px; padding-bottom: 42px; }
+  .closing-art { height: 310px; min-height: 250px; }
+}
