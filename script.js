@@ -9,16 +9,8 @@
   const loaderStatus = document.getElementById("loader-status");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Prefer the supplied logo asset; show a clean wordmark if the file cannot load.
-  document.querySelectorAll(".brand-logo").forEach(logo => {
-    logo.addEventListener("error", () => {
-      logo.hidden = true;
-      const fallback = logo.nextElementSibling;
-      if (fallback) fallback.hidden = false;
-    }, { once: true });
-  });
-
-  const CIRCUMFERENCE = 2 * Math.PI * 51;
+  // The SVG circle uses pathLength=100, so the visual arc maps directly to the percentage.
+  const RING_PATH_LENGTH = 100;
   const progress = { greetings: 0, document: 0 };
   let loaderFinished = false;
 
@@ -32,7 +24,7 @@
       : clamp(progress.greetings * .8 + progress.document * .2, 0, .99);
 
     if (loaderRing) {
-      loaderRing.style.strokeDashoffset = String(CIRCUMFERENCE * (1 - total));
+      loaderRing.style.strokeDashoffset = String(RING_PATH_LENGTH * (1 - total));
     }
     if (loaderPercent) {
       loaderPercent.textContent = Math.round(total * 100) + "%";
