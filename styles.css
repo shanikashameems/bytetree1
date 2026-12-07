@@ -863,3 +863,74 @@ body.is-loading { overflow: hidden; }
   .loader-ring { animation: none; }
   .hero-sequence { height: 100svh; }
 }
+
+
+/* Final fixes: visible scroll video and unmistakable circular loading motion */
+.hero-sequence { position: relative; height: 300svh; background: #1746d1; }
+.hero-sequence > .hero { position: sticky; top: 0; height: 100svh; min-height: 620px; isolation: isolate; }
+.hero-sequence-video {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center center;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: none;
+  background: #1746d1;
+}
+.hero-image-shade { z-index: 1 !important; }
+.hero-grid { z-index: 2 !important; }
+.hero-inner { position: relative; z-index: 3 !important; }
+.hero-bottom { z-index: 4 !important; }
+.hero-copy { position: relative; z-index: 3; }
+.hero-sequence > .hero { background: #1746d1; }
+
+/* The outer arc rotates continuously; the inner arc fills with the real load progress. */
+.loader-center { isolation: isolate; }
+.loader-center::before {
+  content: "";
+  position: absolute;
+  inset: -13px;
+  z-index: 0;
+  border: 1px solid rgba(243,238,226,.14);
+  border-top-color: var(--ivory);
+  border-right-color: var(--cyan);
+  border-radius: 50%;
+  animation: byte-tree-loader-spin 1.25s linear infinite;
+  box-shadow: 0 0 22px rgba(25,197,216,.08);
+  pointer-events: none;
+}
+.loader-ring { z-index: 1; }
+.loader-ring-track { stroke: rgba(243,238,226,.25); stroke-width: 1.8; }
+.loader-ring-progress {
+  stroke: var(--ivory);
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-dasharray: 320.44;
+  transition: stroke-dashoffset .18s linear;
+  filter: drop-shadow(0 0 5px rgba(243,238,226,.22));
+}
+.loader-copy { z-index: 2; }
+.loader-greeting { min-width: 180px; }
+.loader-percent {
+  min-width: 36px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ivory);
+}
+@keyframes byte-tree-loader-spin { to { transform: rotate(360deg); } }
+@media (max-width:760px) {
+  .hero-sequence { height: 240svh; }
+  .hero-sequence > .hero { min-height: 620px; height: 100svh; }
+  .hero-sequence-video { object-position: 60% center; }
+  .loader-center::before { inset: -10px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .loader-center::before { animation: none; }
+  .hero-sequence { height: 100svh; }
+  .hero-sequence > .hero { position: relative; }
+}
