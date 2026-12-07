@@ -19,13 +19,21 @@
     "Khulumbai.",
     "Namaste.",
     "Namaskar.",
+    "Namaste.",
     "Namaskara.",
     "Aadaab.",
+    "Namaskar.",
     "Pranaam.",
     "Khurumjari.",
+    "Namaskar.",
+    "Namaste.",
+    "Namaskar.",
     "Sat Sri Akal.",
+    "Namaste.",
     "Johar.",
-    "Salaam."
+    "Salaam.",
+    "Namaskaram.",
+    "Aadaab."
   ];
 
   const showGreeting = async (text, animate = true) => {
