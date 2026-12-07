@@ -1604,21 +1604,21 @@ body.is-loading { overflow: hidden; }
   z-index: 3;
   display: inline-flex;
   align-items: center;
-  gap: 16px;
+  gap: 18px;
   color: #f3eee2;
   text-decoration: none;
 }
 .loader-brand-mark {
   display: block;
-  width: 58px;
-  height: 66px;
+  width: 78px;
+  height: 89px;
   flex: 0 0 auto;
   overflow: visible;
 }
 .loader-brand-name {
   color: #f3eee2;
   font-family: "Outfit", "Space Grotesk", sans-serif;
-  font-size: 60px;
+  font-size: 80px;
   font-weight: 600;
   line-height: .95;
   letter-spacing: -.075em;
@@ -1719,8 +1719,8 @@ body.is-loading { overflow: hidden; }
   .loader-greeting { font-size: 29px; }
 }
 @media (max-height: 680px) and (min-width: 761px) {
-  .loader-brand-mark { width: 46px; height: 52px; }
-  .loader-brand-name { font-size: 48px; }
+  .loader-brand-mark { width: 62px; height: 71px; }
+  .loader-brand-name { font-size: 64px; }
   .loader-center {
     width: min(390px, 52vh);
     height: min(390px, 52vh);
