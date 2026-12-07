@@ -15,19 +15,13 @@
     "Namaskaram.",
     "Vanakkam.",
     "Namaste.",
-    "Namaskara.",
-    "Nomoskar.",
-    "Nomoshkar.",
-    "Sat Sri Akal.",
-    "Johar.",
-    "Salaam.",
-    "Aadaab."
+    "Salaam."
   ];
 
   const showGreeting = async (text, animate = true) => {
     if (!greeting) return;
     if (animate && !reducedMotion) greeting.classList.add("is-changing");
-    await delay(reducedMotion ? 0 : 65);
+    await delay(reducedMotion ? 0 : 100);
     greeting.textContent = text;
     greeting.classList.remove("is-changing");
   };
@@ -36,7 +30,7 @@
     if (!greeting) return;
     for (let index = 0; index < greetings.length; index += 1) {
       await showGreeting(greetings[index], index > 0);
-      await delay(reducedMotion ? 125 : 115);
+      await delay(reducedMotion ? 520 : 410);
     }
   };
 
