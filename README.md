@@ -1,6 +1,6 @@
 # ByteTree website
 
-A premium ByteTree website with a Node.js/Express server and a scroll-controlled homepage frame sequence.
+A premium ByteTree website served by a Node.js/Express application. The homepage includes a circular multilingual loading screen and a scroll-controlled video sequence.
 
 ## Requirements
 
@@ -16,35 +16,37 @@ npm run dev
 
 Open http://localhost:3000.
 
-For a normal production start:
+For a production start:
 
 ```bash
 npm start
 ```
 
-The Express server serves the website from the repository root. The front end uses semantic HTML, CSS and browser JavaScript; Node.js runs the web server and serves the app and static assets.
+The Express server serves the site and its assets from the repository root. The front end is rendered by the browser using HTML, CSS and JavaScript; Node.js runs the server and serves the application.
 
-## Homepage scroll sequence
+## Homepage scroll animation asset
 
-The homepage hero uses a 117-frame, 16:9 WebP sequence and maps scroll progress to the matching frame on a canvas.
+The hero uses the provided 117-frame sequence converted into one 3.9-second, 30 fps H.264 MP4. Scroll position controls the paused video's playback time.
 
-Download the prepared frame bundle and extract it from the repository root, merging its `assets/` folder with the existing one:
+Download the prepared asset ZIP and extract it into the repository root, merging its `assets/` folder with the existing one.
 
-- Expected directory: `assets/scroll-frames/`
-- Expected files: `frame-001.webp` through `frame-117.webp`
-- Source: 117 frames at approximately 30 fps, converted to 1600 × 900 WebP.
+Required files:
 
-The circular greeting preloader displays eight greetings and fills its progress ring while the sequence frames load. It then wipes upward to reveal the homepage.
+- `assets/hero-sequence.mp4`
+- `assets/hero-poster.webp`
+
+The circular preloader tracks the MP4 download progress and cycles through Hello, Bonjour, Vanakkam, Namaskaram, Namaste, Sat Sri Akal, Adaab and Swagatam. When the experience is ready, the loading screen wipes upward to reveal the homepage.
 
 ## Project structure
 
 - `index.html` — homepage structure and SEO metadata
-- `styles.css` — brand system, responsive layouts, preloader, scroll-stage styling and reduced-motion support
-- `script.js` — frame preloading, scroll-to-frame rendering, navigation and reveal effects
+- `styles.css` — cobalt/ivory brand system, responsive layouts, preloader and sticky hero styling
+- `script.js` — video download progress, greeting sequence, scroll-to-time control, navigation and reveal effects
 - `server.js` — Node.js Express server
-- `package.json` — runtime and scripts
+- `package.json` — runtime dependencies and scripts
 - `assets/logo.webp` — supplied ByteTree logo
-- `assets/scroll-frames/` — scroll-controlled hero frames (added from the supplied bundle)
+- `assets/hero-sequence.mp4` — scroll-controlled hero video (add from supplied asset ZIP)
+- `assets/hero-poster.webp` — hero poster image (add from supplied asset ZIP)
 
 ## Before public launch
 
@@ -52,4 +54,3 @@ The circular greeting preloader displays eight greetings and fills its progress 
 - Connect partnership and course CTAs to real forms or inbox destinations.
 - Add confirmed team profiles and approved campus photography.
 - Review legal/privacy requirements.
-- Confirm the frame bundle has been extracted into `assets/scroll-frames/`.
