@@ -8,49 +8,39 @@
   let loaderFinished = false;
   const delay = ms => new Promise(resolve => window.setTimeout(resolve, ms));
   const greeting = document.getElementById("loader-greeting");
-  const languageLabel = document.getElementById("loader-language");
 
-  // One warm welcome from English, followed by greetings from all 22 scheduled Indian languages.
+  // Welcome sequence: one greeting at a time, with no language labels.
   const greetings = [
-    { language: "ENGLISH", text: "Hello." },
-    { language: "MALAYALAM", text: "Namaskaram." },
-    { language: "TAMIL", text: "Vanakkam." },
-    { language: "ASSAMESE", text: "Nomoskar." },
-    { language: "BENGALI", text: "Nomoshkar." },
-    { language: "BODO", text: "Khulumbai." },
-    { language: "DOGRI", text: "Namaste." },
-    { language: "GUJARATI", text: "Namaskar." },
-    { language: "HINDI", text: "Namaste." },
-    { language: "KANNADA", text: "Namaskara." },
-    { language: "KASHMIRI", text: "Aadaab." },
-    { language: "KONKANI", text: "Namaskar." },
-    { language: "MAITHILI", text: "Pranaam." },
-    { language: "MANIPURI", text: "Khurumjari." },
-    { language: "MARATHI", text: "Namaskar." },
-    { language: "NEPALI", text: "Namaste." },
-    { language: "ODIA", text: "Namaskar." },
-    { language: "PUNJABI", text: "Sat Sri Akal." },
-    { language: "SANSKRIT", text: "Namaste." },
-    { language: "SANTALI", text: "Johar." },
-    { language: "SINDHI", text: "Salaam." },
-    { language: "TELUGU", text: "Namaskaram." },
-    { language: "URDU", text: "Aadaab." }
+    "Hello.",
+    "Namaskaram.",
+    "Vanakkam.",
+    "Nomoskar.",
+    "Nomoshkar.",
+    "Khulumbai.",
+    "Namaste.",
+    "Namaskar.",
+    "Namaskara.",
+    "Aadaab.",
+    "Pranaam.",
+    "Khurumjari.",
+    "Sat Sri Akal.",
+    "Johar.",
+    "Salaam."
   ];
 
-  const showGreeting = async (item, animate = true) => {
-    if (!greeting || !languageLabel) return;
+  const showGreeting = async (text, animate = true) => {
+    if (!greeting) return;
     if (animate && !reducedMotion) greeting.classList.add("is-changing");
-    await delay(110);
-    greeting.textContent = item.text;
-    languageLabel.textContent = item.language;
+    await delay(reducedMotion ? 0 : 130);
+    greeting.textContent = text;
     greeting.classList.remove("is-changing");
   };
 
   const runGreetingSequence = async () => {
-    if (!greeting || !languageLabel) return;
+    if (!greeting) return;
     for (let index = 0; index < greetings.length; index += 1) {
       await showGreeting(greetings[index], index > 0);
-      await delay(180);
+      await delay(reducedMotion ? 150 : 210);
     }
   };
 
