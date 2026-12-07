@@ -4,32 +4,28 @@
   const toggle = document.querySelector(".menu-toggle");
   const nav = document.querySelector(".nav-links");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const albyteCanvas = document.querySelector(".albyte-scroll-canvas");
+  const albyteImage = document.querySelector(".albyte-scroll-img");
   const albyteHero = document.querySelector(".hero");
-  const sprite = new Image();
-  let spriteReady = false;
-  const drawAlbyte = () => {
-    if (!albyteCanvas || !spriteReady) return;
-    const ctx = albyteCanvas.getContext("2d");
+  const animateAlbyte = () => {
+    if (!albyteImage || reducedMotion) return;
     const bounds = albyteHero.getBoundingClientRect();
     const travel = Math.max(1, albyteHero.offsetHeight - window.innerHeight);
-    const progress = reducedMotion ? 0 : Math.max(0, Math.min(1, -bounds.top / travel));
-    const frame = Math.min(15, Math.round(progress * 15));
-    const cell = 320;
-    ctx.clearRect(0, 0, albyteCanvas.width, albyteCanvas.height);
-    ctx.drawImage(sprite, (frame % 4) * cell, Math.floor(frame / 4) * cell, cell, cell, 0, 0, albyteCanvas.width, albyteCanvas.height);
+    const progress = Math.max(0, Math.min(1, -bounds.top / travel));
+    const rotation = progress * 360;
+    const tilt = Math.sin(progress * Math.PI) * 11;
+    const lift = Math.sin(progress * Math.PI) * -28;
+    const scale = 1 + Math.sin(progress * Math.PI) * .08;
+    albyteImage.style.transform = `translateY(${lift}px) rotateX(${rotation}deg) rotateZ(${tilt}deg) scale(${scale})`;
   };
-  if (albyteCanvas) { sprite.onload = () => { spriteReady = true; drawAlbyte(); }; sprite.src = "assets/albyte-somersault-sprite.webp"; }
-
   const updateScroll = () => {
     const max = document.documentElement.scrollHeight - window.innerHeight;
     progress.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + "%";
     header.classList.toggle("scrolled", window.scrollY > 28);
-    drawAlbyte();
+    animateAlbyte();
   };
   updateScroll();
   window.addEventListener("scroll", updateScroll, { passive: true });
-  window.addEventListener("resize", drawAlbyte, { passive: true });
+  window.addEventListener("resize", animateAlbyte, { passive: true });
 
   const closeMenu = () => {
     toggle.setAttribute("aria-expanded", "false");
