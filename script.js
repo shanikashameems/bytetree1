@@ -6,22 +6,25 @@
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const albyteImage = document.querySelector(".albyte-scroll-img");
   const albyteHero = document.querySelector(".hero");
+  let animationProgress = 0;
+  let animationTicking = false;
   const animateAlbyte = () => {
     if (!albyteImage || reducedMotion) return;
-    const bounds = albyteHero.getBoundingClientRect();
-    const travel = Math.max(1, albyteHero.offsetHeight - window.innerHeight);
-    const progress = Math.max(0, Math.min(1, -bounds.top / travel));
+    const duration = Math.max(520, window.innerHeight * .68);
+    const progress = Math.max(0, Math.min(1, (window.scrollY - albyteHero.offsetTop + 35) / duration));
+    if (Math.abs(progress - animationProgress) < .002) return;
+    animationProgress = progress;
     const rotation = progress * 360;
-    const tilt = Math.sin(progress * Math.PI) * 11;
-    const lift = Math.sin(progress * Math.PI) * -28;
-    const scale = 1 + Math.sin(progress * Math.PI) * .08;
-    albyteImage.style.transform = `translateY(${lift}px) rotateX(${rotation}deg) rotateZ(${tilt}deg) scale(${scale})`;
+    const lift = -Math.sin(progress * Math.PI) * 52;
+    const scaleX = 1 + Math.sin(progress * Math.PI) * .10;
+    const scaleY = 1 - Math.sin(progress * Math.PI) * .08;
+    albyteImage.style.transform = `translate3d(0,${lift}px,0) rotateX(${rotation}deg) scale(${scaleX},${scaleY})`;
   };
   const updateScroll = () => {
     const max = document.documentElement.scrollHeight - window.innerHeight;
     progress.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + "%";
     header.classList.toggle("scrolled", window.scrollY > 28);
-    animateAlbyte();
+    if (!animationTicking) { animationTicking = true; requestAnimationFrame(() => { animateAlbyte(); animationTicking = false; }); }
   };
   updateScroll();
   window.addEventListener("scroll", updateScroll, { passive: true });
