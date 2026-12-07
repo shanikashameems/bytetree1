@@ -37,7 +37,7 @@
   const updateLoaderProgress = (forceComplete = false) => {
     const total = forceComplete
       ? 1
-      : clamp(progress.video * .65 + progress.greetings * .30 + progress.document * .05, 0, .99);
+      : clamp(progress.video * .50 + progress.greetings * .40 + progress.document * .10, 0, .99);
 
     if (loaderRing) {
       loaderRing.style.strokeDashoffset = String(CIRCUMFERENCE * (1 - total));
@@ -195,6 +195,7 @@
 
   const startLoader = async () => {
     document.body.classList.add("is-loading");
+    const loaderStartedAt = performance.now();
 
     const videoTask = downloadVideo().catch(error => {
       console.error("ByteTree hero sequence failed to load:", error);
@@ -205,6 +206,8 @@
     });
 
     await Promise.all([videoTask, runGreetingSequence(), waitForDocument()]);
+    const elapsed = performance.now() - loaderStartedAt;
+    await delay(Math.max(0, 4200 - elapsed));
     finishLoader();
     scheduleVideoFrame();
   };
