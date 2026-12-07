@@ -1679,7 +1679,7 @@ body.is-loading { overflow: hidden; }
   white-space: nowrap;
   opacity: 1;
   transform: translateY(0);
-  transition: opacity .16s ease, transform .2s cubic-bezier(.2,.75,.25,1);
+  transition: opacity .1s ease, transform .16s cubic-bezier(.2,.75,.25,1);
 }
 .loader-greeting.is-changing {
   opacity: 0;
