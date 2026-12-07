@@ -1293,3 +1293,178 @@ body.is-loading { overflow: hidden; }
 @media (max-height: 760px) and (min-width: 761px) {
   .hero h1 { font-size: clamp(58px, 5.6vw, 82px); }
 }
+
+
+/* New loading treatment: an indeterminate, continuously buffering ring. */
+.loader-center {
+  width: 172px;
+  height: 172px;
+  isolation: isolate;
+}
+.loader-ring {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform-origin: 50% 50%;
+  animation: bytree-buffer-spin .9s linear infinite !important;
+}
+.loader-ring-track {
+  fill: none;
+  stroke: rgba(243,238,226,.22);
+  stroke-width: 3;
+}
+.loader-ring-progress {
+  fill: none;
+  stroke: var(--ivory);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-dasharray: 27 73 !important;
+  stroke-dashoffset: 0 !important;
+  filter: drop-shadow(0 0 4px rgba(243,238,226,.16));
+  transition: none !important;
+}
+.loader-copy {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+}
+.loader-greeting {
+  margin: 0;
+  min-width: 0;
+  color: var(--ivory);
+  font-family: "Outfit", sans-serif;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: .015em;
+  opacity: 1;
+  transform: none;
+}
+.loader-wordmark {
+  font-family: "Outfit", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .025em;
+  text-transform: none;
+}
+@keyframes bytree-buffer-spin {
+  from { transform: rotate(-90deg); }
+  to { transform: rotate(270deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loader-ring { animation: none !important; }
+}
+
+/* Navbar height is reduced by 10px and all contents are optically centered. */
+.nav-shell {
+  height: 78px;
+  min-height: 78px;
+  align-items: center;
+}
+.site-header .brand-mark {
+  width: 36px;
+  height: 43px;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(19px, 2.1vw, 31px);
+  font-family: "Outfit", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -.012em;
+}
+.nav-links > a {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  white-space: nowrap;
+}
+.nav-links .nav-cta {
+  min-height: 40px;
+  padding: 0 14px;
+  font: 600 14px/1 "Outfit", sans-serif;
+}
+.nav-cta span { line-height: 1; }
+
+/* Increase every supporting element in the hero, not just the headline. */
+.hero .eyebrow {
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: .17em;
+  margin-bottom: 21px;
+}
+.hero h1 {
+  font-size: clamp(68px, 6.8vw, 108px);
+  line-height: .94;
+  margin-bottom: 24px;
+}
+.hero-description {
+  max-width: 640px;
+  font-size: 16px;
+  line-height: 1.72;
+  margin-bottom: 26px;
+}
+.hero .button {
+  min-height: 50px;
+  height: 50px;
+  padding: 0 20px;
+  font-size: 13.5px;
+  gap: 20px;
+}
+.hero-note {
+  margin-top: 26px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+@media (max-width: 1100px) {
+  .nav-links { font-size: 14px; gap: 14px; }
+  .nav-links .nav-cta { font-size: 13px; padding: 0 11px; }
+  .hero h1 { font-size: clamp(62px, 6.5vw, 88px); }
+  .hero-description { font-size: 15px; }
+}
+@media (max-width: 760px) {
+  .nav-shell {
+    height: 62px;
+    min-height: 62px;
+  }
+  .site-header .brand-mark { width: 31px; height: 38px; }
+  .nav-links {
+    font-size: 25px;
+    line-height: 1.1;
+  }
+  .hero {
+    padding-top: 88px;
+  }
+  .hero .eyebrow { font-size: 9px; margin-bottom: 15px; }
+  .hero h1 {
+    font-size: clamp(52px, 10.2vw, 76px);
+    line-height: .96;
+    margin-bottom: 19px;
+  }
+  .hero-description {
+    font-size: 14px;
+    line-height: 1.62;
+    margin-bottom: 19px;
+  }
+  .hero .button { font-size: 12px; min-height: 46px; height: 46px; }
+  .hero-note { font-size: 10px; margin-top: 19px; }
+  .loader-center { width: 150px; height: 150px; }
+}
+@media (max-width: 420px) {
+  .hero h1 { font-size: 46px; }
+  .hero-description { font-size: 13px; }
+  .hero .button { font-size: 11px; padding: 0 12px; gap: 10px; }
+  .loader-center { width: 142px; height: 142px; }
+}
+@media (max-height: 760px) and (min-width: 761px) {
+  .hero .eyebrow { margin-bottom: 13px; }
+  .hero h1 { font-size: clamp(60px, 5.6vw, 84px); margin-bottom: 15px; }
+  .hero-description { font-size: 14px; line-height: 1.5; margin-bottom: 16px; }
+  .hero-note { margin-top: 16px; }
+  .nav-shell { height: 78px; min-height: 78px; }
+}
