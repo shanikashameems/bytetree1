@@ -9,6 +9,15 @@
   const loaderStatus = document.getElementById("loader-status");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // Prefer the supplied logo asset; show a clean wordmark if the file cannot load.
+  document.querySelectorAll(".brand-logo").forEach(logo => {
+    logo.addEventListener("error", () => {
+      logo.hidden = true;
+      const fallback = logo.nextElementSibling;
+      if (fallback) fallback.hidden = false;
+    }, { once: true });
+  });
+
   const CIRCUMFERENCE = 2 * Math.PI * 51;
   const progress = { greetings: 0, document: 0 };
   let loaderFinished = false;
