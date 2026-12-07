@@ -812,3 +812,54 @@ body.is-loading { overflow: hidden; }
   .hero-sequence { height: 100svh; }
   .hero-sequence > .hero { position: relative; }
 }
+
+
+/* Fix the hero media stacking: video is the background layer, not behind the hero. */
+.hero-sequence > .hero { isolation: isolate; }
+.hero-sequence-video {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  background: #1746d1;
+}
+.hero-image-shade { z-index: 1; }
+.hero-sequence > .hero > .hero-grid { z-index: 2; }
+.hero-sequence > .hero > .hero-inner { position: relative; z-index: 3; }
+.hero-sequence > .hero > .hero-bottom { z-index: 4; }
+.hero-sequence > .hero .hero-image-shade {
+  background:
+    linear-gradient(90deg,rgba(12,43,146,.92) 0%,rgba(12,43,146,.80) 36%,rgba(12,43,146,.34) 68%,rgba(12,43,146,.10) 100%),
+    linear-gradient(0deg,rgba(8,38,130,.24),transparent 40%);
+}
+.hero-sequence > .hero .hero-grid { opacity: .025; }
+
+/* Make circular progress read as a loading instrument, not a decorative outline. */
+.loader-ring-progress {
+  stroke-width: 2;
+  stroke-dasharray: 320.44;
+  stroke-dashoffset: 320.44;
+  stroke-linecap: round;
+  transition: stroke-dashoffset .12s linear;
+}
+.loader-ring-track { stroke-width: 1.5; }
+.loader-percent { min-width: 3.5ch; }
+.loader-ring { animation: loader-ring-turn 4s linear infinite; }
+@keyframes loader-ring-turn { to { transform: rotate(270deg); } }
+
+@media (max-width:760px) {
+  .hero-sequence-video { object-position: 63% center; }
+  .hero-sequence > .hero .hero-image-shade {
+    background:
+      linear-gradient(90deg,rgba(12,43,146,.92) 0%,rgba(12,43,146,.77) 48%,rgba(12,43,146,.35) 100%),
+      linear-gradient(0deg,rgba(8,38,130,.25),transparent 46%);
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .loader-ring { animation: none; }
+  .hero-sequence { height: 100svh; }
+}
