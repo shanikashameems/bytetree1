@@ -4806,3 +4806,136 @@ body.hero-cta-ready .hero-screen .hero-actions .button:nth-child(2) {
     transition: none !important;
   }
 }
+
+
+/* About metrics are open typography, not cards: value first, label beneath. */
+.about-screen .about-metrics {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  align-items: start;
+  justify-items: center;
+  gap: clamp(12px,2vw,28px);
+  margin-top: 25px;
+}
+.about-screen .about-metrics .metric-card {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+  transform: none !important;
+  filter: none !important;
+  animation: none !important;
+  transition: none !important;
+  text-align: center;
+}
+.about-screen .about-metrics .metric-value {
+  display: block;
+  color: #1746d1;
+  font: 700 clamp(40px,3.8vw,46px)/1 "Outfit",sans-serif;
+  letter-spacing: -.055em;
+}
+.about-screen .about-metrics .metric-plus {
+  color: #1746d1;
+}
+.about-screen .about-metrics .metric-label {
+  display: block;
+  margin: 0;
+  color: rgba(23,70,209,.82);
+  font: 600 clamp(10px,.9vw,12px)/1.25 "Outfit",sans-serif;
+}
+.about-screen .about-metrics .metric-card:hover,
+.about-screen.about-is-visible .about-metrics .metric-card:hover {
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* Replace character arrows with real SVG paths drawn across each card gap. */
+.about-screen .learning-step:not(:last-child)::after {
+  content: none !important;
+  display: none !important;
+}
+.about-screen .learning-step {
+  overflow: visible;
+}
+.about-screen .learning-arrow {
+  position: absolute;
+  top: 50%;
+  right: calc(-1 * clamp(14px,1.6vw,22px));
+  z-index: 5;
+  display: block;
+  width: clamp(14px,1.6vw,22px);
+  height: 18px;
+  overflow: visible;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+.about-screen .learning-arrow-path {
+  fill: none;
+  stroke: #1746d1;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 40;
+  stroke-dashoffset: 40;
+  transition: stroke-dashoffset 900ms cubic-bezier(.22,1,.36,1);
+}
+.about-screen.about-is-visible .learning-step:nth-child(1) .learning-arrow-path {
+  stroke-dashoffset: 0;
+  transition-delay: 850ms;
+}
+.about-screen.about-is-visible .learning-step:nth-child(2) .learning-arrow-path {
+  stroke-dashoffset: 0;
+  transition-delay: 1120ms;
+}
+
+@media (max-width: 760px) {
+  .about-screen .about-metrics {
+    gap: 8px;
+    margin-top: 25px;
+  }
+  .about-screen .about-metrics .metric-card {
+    gap: 4px;
+  }
+  .about-screen .about-metrics .metric-value {
+    font-size: clamp(32px,8vw,40px);
+  }
+  .about-screen .about-metrics .metric-label {
+    font-size: clamp(8px,2.2vw,10px);
+  }
+  .about-screen .learning-arrow {
+    right: -7px;
+    width: 14px;
+    height: 12px;
+  }
+}
+@media (max-width: 380px) {
+  .about-screen .about-metrics {
+    gap: 5px;
+  }
+  .about-screen .about-metrics .metric-value {
+    font-size: 31px;
+  }
+  .about-screen .about-metrics .metric-label {
+    font-size: 7.5px;
+  }
+  .about-screen .learning-arrow {
+    right: -5px;
+    width: 12px;
+    height: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-screen .learning-arrow-path {
+    stroke-dashoffset: 0 !important;
+    transition: none !important;
+  }
+}
