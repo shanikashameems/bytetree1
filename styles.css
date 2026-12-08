@@ -3499,3 +3499,20 @@ body.page-ready .hero-title .hero-word-mask:nth-of-type(5) .hero-title-word { an
     margin-bottom: 10px;
   }
 }
+
+
+/* ByteTree.in hero: 25px between headline, paragraph and buttons. */
+.hero-title {
+  margin-bottom: 25px;
+}
+.hero-highlights {
+  margin-top: 0;
+  margin-bottom: 25px;
+}
+@media (max-width: 760px) {
+  .hero-title { margin-bottom: 25px; }
+  .hero-highlights {
+    margin-top: 0;
+    margin-bottom: 25px;
+  }
+}
