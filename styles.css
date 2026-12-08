@@ -5954,3 +5954,14 @@ body.hero-cta-ready .hero-screen .hero-actions .button:nth-child(2) {
   height: 40px !important;
   min-height: 40px !important;
 }
+
+
+/* Final About spacing: 45px above the progression cards and 75px below them. */
+.about-screen .about-spacer-before-cycle {
+  height: 45px !important;
+  min-height: 45px !important;
+}
+.about-screen .about-spacer-before-impact {
+  height: 75px !important;
+  min-height: 75px !important;
+}
