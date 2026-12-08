@@ -4995,7 +4995,7 @@ body.hero-cta-ready .hero-screen .hero-actions .button:nth-child(2) {
   transition: opacity .3s ease;
   transition-delay: 0s;
 }
-.about-screen.about-cycle-inview .learning-arrow {
+.about-screen.about-cards-revealed .learning-arrow {
   opacity: 1;
   transition-delay: 2.65s;
 }
@@ -5019,7 +5019,7 @@ body.hero-cta-ready .hero-screen .hero-actions .button:nth-child(2) {
   animation-play-state: paused;
   animation-delay: 2.65s;
 }
-.about-screen.about-cycle-inview .learning-arrow-flow {
+.about-screen.about-cards-revealed .learning-arrow-flow {
   animation-play-state: running;
 }
 @keyframes byteTreeArrowFlow {
