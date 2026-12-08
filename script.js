@@ -71,7 +71,7 @@
     finishLoader();
   };
 
-  const finalHeroWord = document.querySelector(".hero-word-mask:last-child .hero-title-word");
+  const finalHeroWord = document.querySelector(".hero-word-mask.word-four .hero-title-word");
   if (finalHeroWord && !reducedMotion) {
     finalHeroWord.addEventListener("animationend", event => {
       if (event.animationName !== "byteTreeWordDrop") return;
