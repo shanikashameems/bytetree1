@@ -2878,3 +2878,157 @@ body { background: var(--ivory); }
   .hero-screen .hero-copy { width: 75vw; margin-left: 0; }
   .hero-title { font-size: 28px; }
 }
+
+
+/* ByteTree.in hero refinement: word-by-word entrance, restrained type and controls. */
+.site-header .brand-wordmark,
+.loader-brand-name,
+.loader-brand,
+.brand-wordmark {
+  color: var(--ivory);
+}
+.hero-screen .hero-copy {
+  width: min(75vw,1300px);
+  max-width: none;
+  margin-left: 0;
+}
+.hero-title {
+  display: block;
+  max-width: 100%;
+  margin: 0 0 24px;
+  color: var(--ivory);
+  font: 400 clamp(58px,6.6vw,110px)/1.02 "Outfit",sans-serif;
+  letter-spacing: -.067em;
+  text-shadow: none;
+  transform: none;
+  animation: none;
+}
+.hero-word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding: .10em 0 .07em;
+  margin: 0 .17em 0 0;
+}
+.hero-title-word {
+  display: inline-block;
+  opacity: 1;
+  transform: translateY(0);
+  will-change: transform, opacity;
+}
+body.is-loading .hero-title-word {
+  opacity: 0;
+  transform: translateY(-24px);
+}
+body.page-ready .hero-title-word {
+  animation: byteTreeWordDrop .6s cubic-bezier(.22,1,.36,1) both;
+}
+body.page-ready .hero-word-mask:nth-child(1) .hero-title-word { animation-delay: 0ms; }
+body.page-ready .hero-word-mask:nth-child(2) .hero-title-word { animation-delay: 120ms; }
+body.page-ready .hero-word-mask:nth-child(3) .hero-title-word { animation-delay: 240ms; }
+body.page-ready .hero-word-mask:nth-child(4) .hero-title-word { animation-delay: 360ms; }
+body.page-ready .hero-word-mask:nth-child(5) .hero-title-word { animation-delay: 480ms; }
+@keyframes byteTreeWordDrop {
+  from { opacity: 0; transform: translateY(-24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-screen .hero-description {
+  max-width: 690px;
+  margin-bottom: 24px;
+  color: rgba(243,238,226,.82);
+  font: 400 20px/1.55 "Outfit",sans-serif;
+}
+.hero-screen .hero-note {
+  margin-top: 22px;
+  color: rgba(243,238,226,.66);
+  font: 400 15px/1.4 "Outfit",sans-serif;
+}
+.hero-screen .button {
+  position: relative;
+  min-height: 54px;
+  height: 54px;
+  padding: 0 25px;
+  gap: 20px;
+  border-radius: 999px;
+  font: 500 15px/1 "Outfit",sans-serif;
+  letter-spacing: -.015em;
+  transform: none !important;
+  transition:
+    background-color .28s ease,
+    border-color .28s ease,
+    color .28s ease,
+    box-shadow .28s ease;
+}
+.hero-screen .button-primary {
+  background: var(--ivory);
+  border: 1px solid var(--ivory);
+  color: var(--navy);
+  box-shadow: 0 1px 0 rgba(255,255,255,.16) inset;
+}
+.hero-screen .button-primary:hover {
+  background: #fff;
+  border-color: #fff;
+  color: #123bb3;
+  box-shadow: 0 8px 28px rgba(5,18,69,.16);
+}
+.hero-screen .button-quiet {
+  background: rgba(243,238,226,0);
+  border: 1px solid rgba(243,238,226,.5);
+  color: var(--ivory);
+}
+.hero-screen .button-quiet:hover {
+  background: rgba(243,238,226,.09);
+  border-color: rgba(243,238,226,.92);
+  color: #fff;
+  box-shadow: 0 0 0 1px rgba(243,238,226,.08) inset;
+}
+.hero-screen .button span {
+  display: inline-block;
+  transition: transform .25s ease;
+}
+.hero-screen .button:hover span { transform: translateX(3px); }
+.hero-screen .button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+@media (max-width: 760px) {
+  .hero-title {
+    font-size: clamp(36px,8.4vw,62px);
+    line-height: 1.02;
+    margin-bottom: 17px;
+  }
+  .hero-screen .hero-description {
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 16px;
+  }
+  .hero-screen .hero-note {
+    margin-top: 14px;
+    font-size: 10px;
+  }
+  .hero-screen .button {
+    min-height: 45px;
+    height: 45px;
+    padding: 0 17px;
+    gap: 13px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 380px) {
+  .hero-title { font-size: 32px; }
+  .hero-screen .hero-description { font-size: 12px; }
+  .hero-screen .button { padding: 0 14px; font-size: 11px; }
+}
+@media (max-height: 680px) and (min-width: 761px) {
+  .hero-title { font-size: clamp(50px,5.8vw,88px); margin-bottom: 15px; }
+  .hero-screen .hero-description { font-size: 17px; margin-bottom: 14px; }
+  .hero-screen .hero-note { margin-top: 13px; font-size: 13px; }
+  .hero-screen .button { min-height: 48px; height: 48px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.page-ready .hero-title-word {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
+}
