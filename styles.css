@@ -4094,3 +4094,402 @@ body.hero-cta-ready .hero-screen .hero-actions .button:nth-child(2) {
     transition: none !important;
   }
 }
+
+
+/* Unified About + senior-to-junior section: one complete viewport story. */
+.about-screen .about-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: stretch;
+  height: 100%;
+  min-height: 0;
+  gap: clamp(14px,2vh,24px);
+}
+.about-screen .about-intro-row {
+  display: grid;
+  grid-template-columns: minmax(0,1.08fr) minmax(280px,.92fr);
+  align-items: end;
+  gap: clamp(26px,4vw,64px);
+}
+.about-screen .about-copy {
+  display: block;
+  min-height: 0;
+  max-width: none;
+  padding: 0;
+  opacity: 1;
+  filter: none;
+  transform: none;
+  transition: none;
+  will-change: auto;
+}
+.about-screen .about-main-heading {
+  width: 100%;
+  margin: 0;
+  font-size: clamp(48px,5.1vw,78px);
+  line-height: .94;
+  letter-spacing: -.078em;
+}
+.about-screen .about-heading-line {
+  display: block;
+  opacity: 0;
+  filter: blur(5px);
+  transform-origin: left bottom;
+  transition:
+    opacity 700ms ease,
+    transform 1050ms cubic-bezier(.16,1,.3,1),
+    filter 800ms ease;
+}
+.about-screen .about-heading-line:first-child {
+  transform: perspective(1000px) rotateX(54deg) translate3d(0,24px,-70px);
+}
+.about-screen .about-heading-line:nth-child(2) {
+  transform: perspective(1000px) rotateX(-48deg) translate3d(0,28px,-80px);
+}
+.about-screen.about-is-visible .about-heading-line {
+  opacity: 1;
+  filter: blur(0);
+  transform: perspective(1000px) rotateX(0) translate3d(0,0,0);
+}
+.about-screen.about-is-visible .about-heading-line:nth-child(2) {
+  transition-delay: 140ms;
+}
+.about-screen .about-tagline {
+  display: block;
+  margin: clamp(12px,1.5vh,20px) 0 0;
+  color: rgba(18,36,75,.78);
+  font: 500 clamp(17px,1.55vw,23px)/1.3 "Outfit",sans-serif;
+  letter-spacing: -.045em;
+  opacity: 1;
+  filter: none;
+  transform: none;
+  transition: none;
+}
+.about-screen .about-tagline em {
+  display: inline-block;
+  color: var(--navy);
+  font-style: normal;
+  font-weight: 700;
+  opacity: 0;
+  filter: blur(4px);
+  transform: perspective(900px) rotateX(-55deg) translate3d(0,16px,-42px);
+  transform-origin: left bottom;
+  transition:
+    opacity 650ms ease,
+    transform 850ms cubic-bezier(.16,1,.3,1),
+    filter 700ms ease;
+}
+.about-screen.about-is-visible .about-tagline em {
+  opacity: 1;
+  filter: blur(0);
+  transform: perspective(900px) rotateX(0) translate3d(0,0,0);
+  transition-delay: 300ms;
+}
+.about-screen .about-description {
+  max-width: 590px;
+  margin: 0 0 4px;
+  padding-left: clamp(16px,1.8vw,26px);
+  border-left: 2px solid rgba(23,70,209,.28);
+  color: rgba(18,36,75,.76);
+  font: 400 clamp(14px,1.12vw,17px)/1.62 "Outfit",sans-serif;
+}
+
+/* The learning cycle is demonstrated as a clear progression, not another text block. */
+.about-screen .about-cycle {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px,1.5vh,17px);
+  min-height: 0;
+}
+.about-screen .about-cycle-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+}
+.about-screen .about-cycle-kicker {
+  margin: 0;
+  color: rgba(18,36,75,.62);
+  font: 700 10px/1.2 "Outfit",sans-serif;
+  letter-spacing: .17em;
+}
+.about-screen .about-cycle-note {
+  margin: 0;
+  color: rgba(18,36,75,.58);
+  font: 500 12px/1.3 "Outfit",sans-serif;
+  letter-spacing: -.01em;
+  text-align: right;
+}
+.about-screen .learning-cycle {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: clamp(12px,1.35vw,20px);
+  align-items: stretch;
+}
+.about-screen .learning-step {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: clamp(150px,20vh,195px);
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(17px,1.75vw,26px);
+  border: 1px solid rgba(18,36,75,.16);
+  border-radius: 4px;
+  background: rgba(255,255,255,.54);
+  box-shadow: 0 12px 28px rgba(18,36,75,.045);
+  backface-visibility: hidden;
+}
+.about-screen .learning-step:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  top: 50%;
+  right: calc(clamp(12px,1.35vw,20px) * -1 - 12px);
+  z-index: 2;
+  color: #1746d1;
+  font: 500 23px/1 "Outfit",sans-serif;
+  transform: translateY(-50%);
+}
+.about-screen .learning-step-featured {
+  border-color: #1746d1;
+  background: #1746d1;
+  color: #f3eee2;
+  box-shadow: 0 16px 34px rgba(23,70,209,.16);
+}
+.about-screen .learning-step-no {
+  margin-bottom: clamp(13px,1.6vh,20px);
+  color: rgba(18,36,75,.55);
+  font: 700 9px/1 "Outfit",sans-serif;
+  letter-spacing: .16em;
+}
+.about-screen .learning-step-featured .learning-step-no {
+  color: rgba(243,238,226,.72);
+}
+.about-screen .learning-step h3 {
+  margin: 0 0 9px;
+  color: inherit;
+  font: 600 clamp(19px,1.75vw,26px)/1.05 "Outfit",sans-serif;
+  letter-spacing: -.055em;
+}
+.about-screen .learning-step p {
+  max-width: 390px;
+  margin: 0;
+  color: rgba(18,36,75,.68);
+  font: 400 clamp(11px,.94vw,14px)/1.48 "Outfit",sans-serif;
+}
+.about-screen .learning-step-featured p {
+  color: rgba(243,238,226,.84);
+}
+
+/* Keep the existing proof points as a compact, aligned footer row. */
+.about-screen .about-metrics {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: clamp(12px,2vw,30px);
+  width: 100%;
+}
+.about-screen .about-metrics .metric-card {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: 10px;
+  min-width: 0;
+  min-height: 54px;
+  padding: 6px 0 0;
+  border: 0;
+  border-top: 1px solid rgba(18,36,75,.18);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  opacity: 1;
+  filter: none;
+  transform: none;
+  transition: none;
+  will-change: auto;
+}
+.about-screen .about-metrics .metric-value {
+  flex: 0 0 auto;
+  color: #1746d1;
+  font-size: clamp(30px,3.2vw,44px);
+  line-height: 1;
+  transform: none;
+}
+.about-screen .about-metrics .metric-label {
+  margin: 0;
+  color: rgba(18,36,75,.74);
+  font-size: clamp(10px,.9vw,13px);
+  font-weight: 600;
+  line-height: 1.15;
+  transform: none;
+}
+.about-screen .about-metrics .metric-plus { margin-left: 2px; }
+
+/* Keep motion exclusive to the main heading and its highlighted phrase. */
+.about-screen .about-copy,
+.about-screen .about-description,
+.about-screen .about-cycle,
+.about-screen .learning-step,
+.about-screen .about-metrics .metric-card {
+  opacity: 1;
+  filter: none;
+  transform: none;
+  animation: none;
+  transition: none;
+}
+.about-screen .learning-step:hover {
+  transform: none;
+  box-shadow: 0 12px 28px rgba(18,36,75,.045);
+}
+
+/* Responsive single-screen composition. */
+@media (max-width: 1100px) and (min-width: 761px) {
+  .about-screen .about-intro-row {
+    grid-template-columns: minmax(0,1fr) minmax(240px,.85fr);
+    gap: 24px;
+  }
+  .about-screen .about-main-heading { font-size: clamp(42px,5vw,60px); }
+  .about-screen .about-description { font-size: 13px; line-height: 1.48; }
+  .about-screen .learning-step { min-height: 146px; padding: 15px; }
+  .about-screen .learning-step h3 { font-size: 19px; }
+  .about-screen .learning-step p { font-size: 11px; }
+}
+@media (max-width: 760px) {
+  .about-screen .about-content {
+    gap: clamp(11px,1.7svh,17px);
+    justify-content: space-between;
+  }
+  .about-screen .about-intro-row {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: clamp(8px,1.25svh,12px);
+  }
+  .about-screen .about-main-heading {
+    font-size: clamp(35px,8.5vw,48px);
+    line-height: .96;
+    letter-spacing: -.073em;
+  }
+  .about-screen .about-tagline {
+    margin-top: 8px;
+    font-size: clamp(16px,4vw,19px);
+    line-height: 1.2;
+  }
+  .about-screen .about-description {
+    max-width: none;
+    margin: 0;
+    padding-left: 11px;
+    font-size: clamp(11px,2.9vw,12.5px);
+    line-height: 1.45;
+  }
+  .about-screen .about-cycle { gap: 9px; }
+  .about-screen .about-cycle-heading {
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .about-screen .about-cycle-kicker {
+    font-size: 8px;
+    white-space: nowrap;
+  }
+  .about-screen .about-cycle-note {
+    font-size: 8px;
+    line-height: 1.2;
+    text-align: right;
+  }
+  .about-screen .learning-cycle {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 7px;
+  }
+  .about-screen .learning-step {
+    min-height: clamp(142px,20svh,164px);
+    padding: 10px 8px;
+    border-radius: 3px;
+  }
+  .about-screen .learning-step:not(:last-child)::after {
+    right: -8px;
+    font-size: 15px;
+  }
+  .about-screen .learning-step-no {
+    margin-bottom: 12px;
+    font-size: 6.5px;
+    letter-spacing: .1em;
+  }
+  .about-screen .learning-step h3 {
+    margin-bottom: 7px;
+    font-size: clamp(11px,3vw,14px);
+    line-height: 1.08;
+  }
+  .about-screen .learning-step p {
+    font-size: clamp(8px,2.2vw,9.5px);
+    line-height: 1.38;
+    overflow-wrap: anywhere;
+  }
+  .about-screen .about-metrics {
+    gap: 8px;
+  }
+  .about-screen .about-metrics .metric-card {
+    min-height: 42px;
+    gap: 5px;
+    justify-content: center;
+    padding-top: 5px;
+  }
+  .about-screen .about-metrics .metric-value {
+    font-size: clamp(24px,6.5vw,34px);
+  }
+  .about-screen .about-metrics .metric-label {
+    font-size: clamp(8px,2.1vw,9.5px);
+    line-height: 1.1;
+  }
+  .about-screen .about-heading-line:first-child {
+    transform: perspective(900px) rotateX(52deg) translate3d(0,22px,-60px);
+  }
+  .about-screen .about-heading-line:nth-child(2) {
+    transform: perspective(900px) rotateX(-48deg) translate3d(0,24px,-65px);
+  }
+}
+@media (max-width: 380px) {
+  .about-screen .about-main-heading { font-size: 33px; }
+  .about-screen .about-tagline { font-size: 15px; }
+  .about-screen .about-description { font-size: 10.5px; }
+  .about-screen .learning-step {
+    min-height: 138px;
+    padding: 9px 6px;
+  }
+  .about-screen .learning-step h3 { font-size: 10.5px; }
+  .about-screen .learning-step p { font-size: 7.6px; }
+  .about-screen .about-metrics .metric-value { font-size: 23px; }
+  .about-screen .about-metrics .metric-label { font-size: 7.5px; }
+}
+@media (max-width: 760px) and (max-height: 680px) {
+  .about-screen .about-content { gap: 9px; }
+  .about-screen .about-intro-row { gap: 6px; }
+  .about-screen .about-main-heading { font-size: clamp(30px,7.6vw,40px); }
+  .about-screen .about-tagline { margin-top: 5px; font-size: 15px; }
+  .about-screen .about-description { font-size: 10px; line-height: 1.35; }
+  .about-screen .learning-step { min-height: 122px; padding: 8px 6px; }
+  .about-screen .learning-step-no { margin-bottom: 9px; }
+  .about-screen .learning-step h3 { font-size: 10px; }
+  .about-screen .learning-step p { font-size: 7px; }
+  .about-screen .about-metrics .metric-card { min-height: 36px; }
+}
+@media (min-width: 761px) and (max-height: 680px) {
+  .about-screen .about-content { gap: 12px; }
+  .about-screen .about-main-heading { font-size: clamp(40px,4.5vw,58px); }
+  .about-screen .about-tagline { margin-top: 8px; font-size: 18px; }
+  .about-screen .about-description { font-size: 12px; line-height: 1.38; }
+  .about-screen .about-cycle { gap: 8px; }
+  .about-screen .learning-step { min-height: 130px; padding: 13px; }
+  .about-screen .learning-step h3 { font-size: 18px; }
+  .about-screen .learning-step p { font-size: 10px; }
+  .about-screen .about-metrics .metric-card { min-height: 42px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-screen .about-heading-line,
+  .about-screen .about-tagline em {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
