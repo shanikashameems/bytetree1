@@ -5965,3 +5965,18 @@ body.hero-cta-ready .hero-screen .hero-actions .button:nth-child(2) {
   height: 75px !important;
   min-height: 75px !important;
 }
+
+
+/* Place the About supporting paragraph beneath the heading, with 25px breathing room. */
+.about-screen .about-intro-row {
+  display: block !important;
+}
+.about-screen .about-copy {
+  width: 100%;
+  max-width: none;
+}
+.about-screen .about-description {
+  max-width: 820px;
+  margin: 25px 0 !important;
+  transform-origin: left center;
+}
