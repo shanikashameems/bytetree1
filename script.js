@@ -151,6 +151,7 @@
     const target = Number(counter.dataset.counter);
     if (!Number.isFinite(target)) return;
     counter.dataset.animated = "true";
+    counter.textContent = "0";
 
     if (reducedMotion) {
       counter.textContent = String(target);
@@ -159,22 +160,17 @@
 
     const duration = 1500;
     const startedAt = performance.now();
-    const shuffle = now => {
-      const elapsed = now - startedAt;
-      const progress = Math.min(elapsed / duration, 1);
+    const countUp = now => {
+      const progress = Math.min((now - startedAt) / duration, 1);
+      const easedProgress = 1 - Math.pow(1 - progress, 3);
+      const currentValue = progress === 1 ? target : Math.floor(target * easedProgress);
+      counter.textContent = String(currentValue);
 
-      if (progress < 0.94) {
-        const randomLimit = target >= 100 ? 999 : 9;
-        counter.textContent = String(Math.floor(Math.random() * (randomLimit + 1)));
-      } else {
-        counter.textContent = String(target);
-      }
-
-      if (progress < 1) window.requestAnimationFrame(shuffle);
+      if (progress < 1) window.requestAnimationFrame(countUp);
       else counter.textContent = String(target);
     };
 
-    window.requestAnimationFrame(shuffle);
+    window.requestAnimationFrame(countUp);
   };
 
   if ("IntersectionObserver" in window && metricCounters.length) {
