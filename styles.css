@@ -5915,3 +5915,31 @@ body.hero-cta-ready .hero-screen .hero-actions .button:nth-child(2) {
 .about-screen .about-impact {
   margin-top: 50px !important;
 }
+
+
+/* Fixed visual spacers: 25px before the learning model, 50px before Growing Together. */
+.about-screen .about-content {
+  gap: 0 !important;
+}
+.about-screen .about-spacer {
+  display: block !important;
+  width: 100%;
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  pointer-events: none;
+}
+.about-screen .about-spacer-before-cycle {
+  height: 25px !important;
+  min-height: 25px !important;
+}
+.about-screen .about-spacer-before-impact {
+  height: 50px !important;
+  min-height: 50px !important;
+}
+.about-screen .about-cycle,
+.about-screen .about-impact {
+  margin-top: 0 !important;
+}
