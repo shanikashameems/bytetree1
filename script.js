@@ -58,7 +58,7 @@
 
     document.body.classList.remove("is-loading");
     document.body.classList.add("page-ready");
-    if (reducedMotion) document.body.classList.add("hero-cta-ready");
+    document.body.classList.add("hero-cta-ready");
   };
 
   const startLoader = async () => {
@@ -70,16 +70,6 @@
     ]);
     finishLoader();
   };
-
-  const finalHeroWord = document.querySelector(".hero-word-mask:last-child .hero-title-word");
-  if (finalHeroWord && !reducedMotion) {
-    finalHeroWord.addEventListener("animationend", event => {
-      if (event.animationName !== "byteTreeWordDrop") return;
-      window.setTimeout(() => {
-        document.body.classList.add("hero-cta-ready");
-      }, 500);
-    }, { once: true });
-  }
 
   const updateHeader = () => {
     if (header) header.classList.toggle("scrolled", window.scrollY > 28);
