@@ -3516,3 +3516,12 @@ body.page-ready .hero-title .hero-word-mask:nth-of-type(5) .hero-title-word { an
     margin-bottom: 25px;
   }
 }
+
+
+/* CTA entrance starts with the headline; stagger the second button by 0.4 seconds. */
+body.hero-cta-ready .hero-screen .hero-actions .button {
+  animation-delay: 0ms !important;
+}
+body.hero-cta-ready .hero-screen .hero-actions .button:nth-child(2) {
+  animation-delay: 400ms !important;
+}
