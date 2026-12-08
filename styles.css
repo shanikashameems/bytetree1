@@ -4939,3 +4939,137 @@ body.hero-cta-ready .hero-screen .hero-actions .button:nth-child(2) {
     transition: none !important;
   }
 }
+
+
+/* About progression: wider connector lanes and viewport-driven card reveals. */
+.about-screen .about-content,
+.about-screen .about-cycle,
+.about-screen .learning-cycle,
+.about-screen .learning-step {
+  overflow: visible;
+}
+.about-screen .learning-cycle {
+  --learning-gap: 40px;
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: var(--learning-gap);
+  align-items: stretch;
+}
+.about-screen .learning-step {
+  opacity: 0;
+  filter: none;
+  transform: translateY(20px);
+  transition:
+    opacity .6s cubic-bezier(.22,1,.36,1),
+    transform .6s cubic-bezier(.22,1,.36,1);
+  transition-delay: 0s;
+  will-change: opacity, transform;
+}
+.about-screen.about-cycle-inview .learning-step {
+  opacity: 1;
+  transform: translateY(0);
+}
+.about-screen.about-cycle-inview .learning-step:nth-child(1) {
+  transition-delay: 0s;
+}
+.about-screen.about-cycle-inview .learning-step:nth-child(2) {
+  transition-delay: 1s;
+}
+.about-screen.about-cycle-inview .learning-step:nth-child(3) {
+  transition-delay: 2s;
+}
+
+/* Solid arrowheads stay crisp; a dashed cobalt stroke travels across each arrow. */
+.about-screen .learning-arrow {
+  position: absolute;
+  top: 50%;
+  right: calc(-1 * var(--learning-gap, 40px));
+  z-index: 6;
+  display: block;
+  width: var(--learning-gap, 40px);
+  height: 18px;
+  overflow: visible;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-50%);
+  transition: opacity .3s ease;
+  transition-delay: 0s;
+}
+.about-screen.about-cycle-inview .learning-arrow {
+  opacity: 1;
+  transition-delay: 2.65s;
+}
+.about-screen .learning-arrow-base,
+.about-screen .learning-arrow-flow {
+  fill: none;
+  stroke: #1746d1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.about-screen .learning-arrow-base {
+  stroke-width: 1.8;
+  opacity: 1;
+}
+.about-screen .learning-arrow-flow {
+  stroke-width: 2.6;
+  stroke-dasharray: 4 8;
+  stroke-dashoffset: 0;
+  opacity: .82;
+  animation: byteTreeArrowFlow 1.05s linear infinite;
+  animation-play-state: paused;
+  animation-delay: 2.65s;
+}
+.about-screen.about-cycle-inview .learning-arrow-flow {
+  animation-play-state: running;
+}
+@keyframes byteTreeArrowFlow {
+  to { stroke-dashoffset: -24; }
+}
+
+/* Keep the existing metric row placement, with a larger value and its label below. */
+.about-screen .about-metrics {
+  margin-top: 20px;
+}
+.about-screen .about-metrics .metric-value {
+  font-size: 60px;
+}
+.about-screen .about-metrics .metric-label {
+  margin-top: 1px;
+}
+@media (max-width: 760px) {
+  .about-screen .learning-cycle {
+    --learning-gap: 40px;
+    gap: var(--learning-gap);
+  }
+  .about-screen .learning-arrow {
+    height: 16px;
+  }
+  .about-screen .about-metrics {
+    margin-top: 20px;
+  }
+  .about-screen .about-metrics .metric-value {
+    font-size: 48px;
+  }
+}
+@media (max-width: 380px) {
+  .about-screen .about-metrics .metric-value {
+    font-size: 44px;
+  }
+}
+
+/* Reduced-motion preference: show all stages and keep arrows static. */
+@media (prefers-reduced-motion: reduce) {
+  .about-screen .learning-step {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    will-change: auto;
+  }
+  .about-screen .learning-arrow {
+    opacity: 1 !important;
+    transition: none !important;
+  }
+  .about-screen .learning-arrow-flow {
+    animation: none !important;
+  }
+}
