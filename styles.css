@@ -5943,3 +5943,14 @@ body.hero-cta-ready .hero-screen .hero-actions .button:nth-child(2) {
 .about-screen .about-impact {
   margin-top: 0 !important;
 }
+
+
+/* The two intentional About gaps: heading-to-graph 25px, graph-to-impact 40px. */
+.about-screen .about-spacer-before-cycle {
+  height: 25px !important;
+  min-height: 25px !important;
+}
+.about-screen .about-spacer-before-impact {
+  height: 40px !important;
+  min-height: 40px !important;
+}
