@@ -129,6 +129,23 @@
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
 
+  const aboutSection = document.getElementById("about");
+  if (aboutSection) {
+    if ("IntersectionObserver" in window) {
+      const aboutRevealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            aboutSection.classList.add("about-is-visible");
+            observer.unobserve(aboutSection);
+          }
+        });
+      }, { threshold: 0.12 });
+      aboutRevealObserver.observe(aboutSection);
+    } else {
+      aboutSection.classList.add("about-is-visible");
+    }
+  }
+
   const metricCounters = Array.from(document.querySelectorAll("[data-counter]"));
   const animateMetric = counter => {
     const target = Number(counter.dataset.counter);
@@ -140,13 +157,13 @@
       return;
     }
 
-    const duration = 1450;
+    const duration = 1500;
     const startedAt = performance.now();
     const shuffle = now => {
       const elapsed = now - startedAt;
       const progress = Math.min(elapsed / duration, 1);
 
-      if (progress < 0.84) {
+      if (progress < 0.94) {
         const randomLimit = target >= 100 ? 999 : 9;
         counter.textContent = String(Math.floor(Math.random() * (randomLimit + 1)));
       } else {
