@@ -135,15 +135,24 @@
       const aboutVisibilityObserver = new IntersectionObserver(entries => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
-            aboutSection.classList.add("about-is-visible", "about-cycle-inview");
+            aboutSection.classList.add(
+              "about-is-visible",
+              "about-cycle-inview",
+              "about-cards-revealed"
+            );
           } else {
+            // Pause the moving arrows off-screen, but keep the cards revealed.
             aboutSection.classList.remove("about-cycle-inview");
           }
         });
       }, { threshold: 0.12 });
       aboutVisibilityObserver.observe(aboutSection);
     } else {
-      aboutSection.classList.add("about-is-visible", "about-cycle-inview");
+      aboutSection.classList.add(
+        "about-is-visible",
+        "about-cycle-inview",
+        "about-cards-revealed"
+      );
     }
   }
 
