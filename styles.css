@@ -3772,3 +3772,92 @@ body.hero-cta-ready .hero-screen .hero-actions .button:nth-child(2) {
   }
   .about-screen .metric-card:hover { transform: none !important; }
 }
+
+
+/* About metrics: three compact cards in one horizontal row, with centered type. */
+.about-screen .metrics-grid {
+  width: 100%;
+  height: auto;
+  align-self: center;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  grid-template-rows: minmax(205px,230px);
+  gap: clamp(8px,1vw,14px);
+}
+.about-screen .metric-card,
+.about-screen .metric-card-wide {
+  min-width: 0;
+  min-height: 205px;
+  padding: clamp(12px,1.25vw,20px) clamp(8px,.9vw,14px);
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.about-screen .metric-card-wide { grid-column: auto; }
+.about-screen .metric-value {
+  justify-content: center;
+  font-size: clamp(40px,4.55vw,68px);
+  letter-spacing: -.075em;
+  white-space: nowrap;
+}
+.about-screen .metric-label {
+  max-width: 100%;
+  margin-top: 13px;
+  font-size: clamp(11px,.98vw,15px);
+  line-height: 1.22;
+  text-align: center;
+  text-wrap: balance;
+}
+.about-screen .metric-caption {
+  max-width: 100%;
+  margin-top: 8px;
+  font-size: clamp(9px,.78vw,11px);
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
+}
+
+@media (max-width: 760px) {
+  .about-screen .metrics-grid {
+    width: 100%;
+    height: clamp(126px,20svh,154px);
+    align-self: stretch;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    grid-template-rows: minmax(0,1fr);
+    gap: 7px;
+  }
+  .about-screen .metric-card,
+  .about-screen .metric-card-wide {
+    min-width: 0;
+    min-height: 0;
+    padding: 10px 6px;
+  }
+  .about-screen .metric-value {
+    font-size: clamp(32px,9vw,48px);
+  }
+  .about-screen .metric-label {
+    margin-top: 8px;
+    font-size: clamp(9px,2.55vw,11px);
+    line-height: 1.18;
+  }
+  .about-screen .metric-caption {
+    margin-top: 6px;
+    font-size: clamp(7px,1.9vw,8.5px);
+    line-height: 1.25;
+  }
+}
+@media (max-width: 380px) {
+  .about-screen .metrics-grid { gap: 5px; height: 124px; }
+  .about-screen .metric-card,
+  .about-screen .metric-card-wide { padding: 8px 4px; }
+  .about-screen .metric-value { font-size: 32px; }
+  .about-screen .metric-label { font-size: 8.5px; }
+  .about-screen .metric-caption { font-size: 7px; }
+}
+@media (min-width: 761px) and (max-height: 680px) {
+  .about-screen .metrics-grid { grid-template-rows: minmax(175px,200px); }
+  .about-screen .metric-card,
+  .about-screen .metric-card-wide { min-height: 175px; padding: 12px; }
+  .about-screen .metric-value { font-size: clamp(38px,4vw,58px); }
+  .about-screen .metric-label { margin-top: 9px; font-size: 12px; }
+  .about-screen .metric-caption { font-size: 9px; }
+}
