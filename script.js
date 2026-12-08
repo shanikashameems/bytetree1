@@ -132,17 +132,18 @@
   const aboutSection = document.getElementById("about");
   if (aboutSection) {
     if ("IntersectionObserver" in window) {
-      const aboutRevealObserver = new IntersectionObserver((entries, observer) => {
+      const aboutVisibilityObserver = new IntersectionObserver(entries => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
-            aboutSection.classList.add("about-is-visible");
-            observer.unobserve(aboutSection);
+            aboutSection.classList.add("about-is-visible", "about-cycle-inview");
+          } else {
+            aboutSection.classList.remove("about-cycle-inview");
           }
         });
       }, { threshold: 0.12 });
-      aboutRevealObserver.observe(aboutSection);
+      aboutVisibilityObserver.observe(aboutSection);
     } else {
-      aboutSection.classList.add("about-is-visible");
+      aboutSection.classList.add("about-is-visible", "about-cycle-inview");
     }
   }
 
