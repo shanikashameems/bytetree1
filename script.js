@@ -127,6 +127,61 @@
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
 
+  const metricCounters = Array.from(document.querySelectorAll("[data-counter]"));
+  const animateMetric = counter => {
+    const target = Number(counter.dataset.counter);
+    if (!Number.isFinite(target)) return;
+    counter.dataset.animated = "true";
+
+    if (reducedMotion) {
+      counter.textContent = String(target);
+      return;
+    }
+
+    const duration = 1450;
+    const startedAt = performance.now();
+    const shuffle = now => {
+      const elapsed = now - startedAt;
+      const progress = Math.min(elapsed / duration, 1);
+
+      if (progress < 0.84) {
+        const randomLimit = target >= 100 ? 999 : 9;
+        counter.textContent = String(Math.floor(Math.random() * (randomLimit + 1)));
+      } else {
+        counter.textContent = String(target);
+      }
+
+      if (progress < 1) window.requestAnimationFrame(shuffle);
+      else counter.textContent = String(target);
+    };
+
+    window.requestAnimationFrame(shuffle);
+  };
+
+  if ("IntersectionObserver" in window && metricCounters.length) {
+    const metricObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && entry.target.dataset.animated !== "true") {
+          animateMetric(entry.target);
+          metricObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.35 });
+
+    metricCounters.forEach(counter => metricObserver.observe(counter));
+  } else {
+    metricCounters.forEach(animateMetric);
+  }
+
+  const joinForm = document.getElementById("join-form");
+  const joinFormNote = document.getElementById("join-form-note");
+  if (joinForm && joinFormNote) {
+    joinForm.addEventListener("submit", event => {
+      event.preventDefault();
+      joinFormNote.textContent = "This form is a preview. Submission will be connected in the next step.";
+    });
+  }
+
   window.addEventListener("scroll", updateHeader, { passive: true });
   updateHeader();
   startLoader();
