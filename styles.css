@@ -3032,3 +3032,86 @@ body.page-ready .hero-word-mask:nth-child(5) .hero-title-word { animation-delay:
     transform: none;
   }
 }
+
+
+/* Final hero typography polish: softer, precise reveal and unclipped glyph edges. */
+.hero-title {
+  width: 100%;
+  max-width: 100%;
+  overflow: visible;
+  padding-right: .12em;
+  letter-spacing: -.06em;
+}
+.hero-word-mask {
+  display: inline-block;
+  position: relative;
+  overflow: hidden;
+  overflow: clip;
+  white-space: nowrap;
+  vertical-align: bottom;
+  padding: .14em .20em .13em .035em;
+  margin: -.14em -.05em -.13em 0;
+  isolation: isolate;
+}
+.hero-title-word {
+  display: inline-block;
+  position: relative;
+  opacity: 1;
+  transform: translate3d(0,0,0);
+  filter: blur(0);
+  backface-visibility: hidden;
+  -webkit-font-smoothing: antialiased;
+  will-change: transform, opacity, filter;
+}
+body.is-loading .hero-title-word {
+  opacity: 0;
+  transform: translate3d(0,-18px,0);
+  filter: blur(5px);
+}
+body.page-ready .hero-title-word {
+  animation: byteTreeWordDrop 700ms cubic-bezier(.22,1,.36,1) both;
+}
+body.page-ready .hero-word-mask:nth-child(1) .hero-title-word { animation-delay: 0ms; }
+body.page-ready .hero-word-mask:nth-child(2) .hero-title-word { animation-delay: 120ms; }
+body.page-ready .hero-word-mask:nth-child(3) .hero-title-word { animation-delay: 240ms; }
+body.page-ready .hero-word-mask:nth-child(4) .hero-title-word { animation-delay: 360ms; }
+body.page-ready .hero-word-mask:nth-child(5) .hero-title-word { animation-delay: 480ms; }
+@keyframes byteTreeWordDrop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0,-18px,0);
+    filter: blur(5px);
+  }
+  72% {
+    opacity: 1;
+    filter: blur(.35px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0,0,0);
+    filter: blur(0);
+  }
+}
+@media (max-width: 760px) {
+  .hero-title {
+    width: 100%;
+    padding-right: .14em;
+    letter-spacing: -.052em;
+  }
+  .hero-word-mask {
+    padding-right: .22em;
+  }
+}
+@media (max-width: 380px) {
+  .hero-title { padding-right: .16em; }
+  .hero-word-mask { padding-right: .24em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.is-loading .hero-title-word,
+  body.page-ready .hero-title-word {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    animation: none !important;
+  }
+}
