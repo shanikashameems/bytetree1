@@ -4965,17 +4965,17 @@ body.hero-cta-ready .hero-screen .hero-actions .button:nth-child(2) {
   transition-delay: 0s;
   will-change: opacity, transform;
 }
-.about-screen.about-cycle-inview .learning-step {
+.about-screen.about-cards-revealed .learning-step {
   opacity: 1;
   transform: translateY(0);
 }
-.about-screen.about-cycle-inview .learning-step:nth-child(1) {
+.about-screen.about-cards-revealed .learning-step:nth-child(1) {
   transition-delay: 0s;
 }
-.about-screen.about-cycle-inview .learning-step:nth-child(2) {
+.about-screen.about-cards-revealed .learning-step:nth-child(2) {
   transition-delay: 1s;
 }
-.about-screen.about-cycle-inview .learning-step:nth-child(3) {
+.about-screen.about-cards-revealed .learning-step:nth-child(3) {
   transition-delay: 2s;
 }
 
@@ -5075,15 +5075,6 @@ body.hero-cta-ready .hero-screen .hero-actions .button:nth-child(2) {
 }
 
 
-/* Reset the progression cards off-screen so their staggered reveal can replay. */
-.about-screen.about-is-visible:not(.about-cycle-inview) .learning-step {
-  opacity: 0;
-  filter: none;
-  transform: translateY(20px);
-  transition-delay: 0s;
-}
-
-
 /* About section without the statistics row: use the full viewport for the intro and learning model. */
 .about-screen .about-content {
   display: flex;
@@ -5111,13 +5102,13 @@ body.hero-cta-ready .hero-screen .hero-actions .button:nth-child(2) {
 }
 
 /* Stagger the three stage entrances at half-second intervals. */
-.about-screen.about-cycle-inview .learning-step:nth-child(1) {
+.about-screen.about-cards-revealed .learning-step:nth-child(1) {
   transition-delay: .5s;
 }
-.about-screen.about-cycle-inview .learning-step:nth-child(2) {
+.about-screen.about-cards-revealed .learning-step:nth-child(2) {
   transition-delay: 1s;
 }
-.about-screen.about-cycle-inview .learning-step:nth-child(3) {
+.about-screen.about-cards-revealed .learning-step:nth-child(3) {
   transition-delay: 1.5s;
 }
 
@@ -5956,10 +5947,10 @@ body.hero-cta-ready .hero-screen .hero-actions .button:nth-child(2) {
 }
 
 
-/* Final About spacing: 45px above the progression cards and 75px below them. */
+/* Final About spacing: 35px above the progression cards and 75px below them. */
 .about-screen .about-spacer-before-cycle {
-  height: 45px !important;
-  min-height: 45px !important;
+  height: 35px !important;
+  min-height: 35px !important;
 }
 .about-screen .about-spacer-before-impact {
   height: 75px !important;
