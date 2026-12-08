@@ -5082,3 +5082,89 @@ body.hero-cta-ready .hero-screen .hero-actions .button:nth-child(2) {
   transform: translateY(20px);
   transition-delay: 0s;
 }
+
+
+/* About section without the statistics row: use the full viewport for the intro and learning model. */
+.about-screen .about-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: stretch;
+  height: 100%;
+  min-height: 0;
+  gap: clamp(24px,4vh,48px);
+}
+.about-screen .about-intro-row {
+  margin-bottom: 0;
+}
+.about-screen .about-cycle {
+  flex: 0 0 auto;
+  margin-top: 0;
+  gap: clamp(12px,2vh,22px);
+}
+.about-screen .learning-cycle {
+  --learning-gap: 40px;
+  gap: var(--learning-gap);
+}
+.about-screen .learning-step {
+  min-height: clamp(190px,25svh,240px);
+}
+
+/* Stagger the three stage entrances at half-second intervals. */
+.about-screen.about-cycle-inview .learning-step:nth-child(1) {
+  transition-delay: .5s;
+}
+.about-screen.about-cycle-inview .learning-step:nth-child(2) {
+  transition-delay: 1s;
+}
+.about-screen.about-cycle-inview .learning-step:nth-child(3) {
+  transition-delay: 1.5s;
+}
+
+@media (max-width: 760px) {
+  .about-screen .about-content {
+    justify-content: space-between;
+    gap: clamp(22px,3.5svh,34px);
+  }
+  .about-screen .about-intro-row {
+    margin-bottom: 0;
+    gap: clamp(9px,1.5svh,14px);
+  }
+  .about-screen .about-cycle {
+    margin-top: 0;
+    gap: 10px;
+  }
+  .about-screen .learning-cycle {
+    --learning-gap: 40px;
+    gap: var(--learning-gap);
+  }
+  .about-screen .learning-step {
+    min-height: clamp(138px,19svh,168px);
+    padding: 10px 8px;
+  }
+}
+@media (max-width: 380px) {
+  .about-screen .about-content {
+    gap: 20px;
+  }
+  .about-screen .learning-step {
+    min-height: 132px;
+    padding: 8px 6px;
+  }
+}
+@media (max-width: 760px) and (max-height: 680px) {
+  .about-screen .about-content {
+    gap: 18px;
+  }
+  .about-screen .learning-step {
+    min-height: 124px;
+  }
+}
+@media (min-width: 761px) and (max-height: 680px) {
+  .about-screen .about-content {
+    gap: 20px;
+  }
+  .about-screen .learning-step {
+    min-height: 150px;
+  }
+}
