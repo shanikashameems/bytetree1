@@ -57,6 +57,7 @@
     }
 
     document.body.classList.remove("is-loading");
+    document.body.classList.add("page-ready");
   };
 
   const startLoader = async () => {
