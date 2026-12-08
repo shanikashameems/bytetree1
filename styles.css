@@ -5971,3 +5971,22 @@ body.hero-cta-ready .hero-screen .hero-actions .button:nth-child(2) {
   margin: 25px 0 !important;
   transform-origin: left center;
 }
+
+
+/* Flow the connectors in step with the card reveal: card 2, then arrow 1; card 3, then arrow 2. */
+.about-screen.about-cards-revealed .learning-step:nth-child(1) .learning-arrow {
+  opacity: 1;
+  transition-delay: 1.6s;
+}
+.about-screen.about-cards-revealed .learning-step:nth-child(2) .learning-arrow {
+  opacity: 1;
+  transition-delay: 2.1s;
+}
+.about-screen.about-cards-revealed .learning-step:nth-child(1) .learning-arrow-flow {
+  animation-play-state: running;
+  animation-delay: 1.6s;
+}
+.about-screen.about-cards-revealed .learning-step:nth-child(2) .learning-arrow-flow {
+  animation-play-state: running;
+  animation-delay: 2.1s;
+}
