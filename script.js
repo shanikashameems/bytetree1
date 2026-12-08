@@ -135,14 +135,11 @@
       const aboutVisibilityObserver = new IntersectionObserver(entries => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
+            // Reveal the cards once; their arrows keep moving after this class is set.
             aboutSection.classList.add(
               "about-is-visible",
-              "about-cycle-inview",
               "about-cards-revealed"
             );
-          } else {
-            // Pause the moving arrows off-screen, but keep the cards revealed.
-            aboutSection.classList.remove("about-cycle-inview");
           }
         });
       }, { threshold: 0.12 });
@@ -150,7 +147,6 @@
     } else {
       aboutSection.classList.add(
         "about-is-visible",
-        "about-cycle-inview",
         "about-cards-revealed"
       );
     }
