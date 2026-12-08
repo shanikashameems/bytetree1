@@ -5903,3 +5903,15 @@ body.hero-cta-ready .hero-screen .hero-actions .button:nth-child(2) {
 .about-screen .about-impact {
   margin-top: 50px !important;
 }
+
+
+/* Explicit spacing between the three About section layers. */
+.about-screen .about-content {
+  gap: 0 !important;
+}
+.about-screen .about-cycle {
+  margin-top: 25px !important;
+}
+.about-screen .about-impact {
+  margin-top: 50px !important;
+}
