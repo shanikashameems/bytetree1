@@ -5073,3 +5073,12 @@ body.hero-cta-ready .hero-screen .hero-actions .button:nth-child(2) {
     animation: none !important;
   }
 }
+
+
+/* Reset the progression cards off-screen so their staggered reveal can replay. */
+.about-screen.about-is-visible:not(.about-cycle-inview) .learning-step {
+  opacity: 0;
+  filter: none;
+  transform: translateY(20px);
+  transition-delay: 0s;
+}
