@@ -5897,3 +5897,9 @@ body.hero-cta-ready .hero-screen .hero-actions .button:nth-child(2) {
     font-size: 68px;
   }
 }
+
+
+/* Keep a consistent 50px separation above the Growing Together panel. */
+.about-screen .about-impact {
+  margin-top: 50px !important;
+}
