@@ -2792,3 +2792,89 @@ body { background: var(--ivory); }
   .hero-screen .hero-description { font-size: 13px; margin-bottom: 16px; }
   .hero-screen .hero-note { margin-top: 14px; }
 }
+
+
+/* Navbar separators, smaller labels, and flush-left homepage copy. */
+.nav-links {
+  gap: clamp(3px,.35vw,7px);
+  font: 400 17px/1.15 "Outfit",sans-serif;
+  letter-spacing: -.025em;
+}
+.nav-links > a:not(.nav-cta) {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 clamp(7px,.8vw,13px);
+  border-right: 1px solid rgba(243,238,226,.34);
+  font: 400 17px/1.15 "Outfit",sans-serif;
+  white-space: nowrap;
+}
+.nav-links .nav-cta {
+  min-height: 38px;
+  padding: 0 11px;
+  margin-left: 4px;
+  font: 400 17px/1.15 "Outfit",sans-serif;
+  letter-spacing: -.025em;
+}
+.nav-links .nav-cta span { font-size: 15px; }
+
+/* Start the hero content at the page's left edge; no extra inset. */
+.hero-screen .hero-copy {
+  width: min(75vw,1300px);
+  max-width: none;
+  margin-left: 0;
+  padding: 0;
+}
+.hero-title {
+  font-size: clamp(64px,7.25vw,120px);
+  line-height: .98;
+  letter-spacing: -.065em;
+}
+
+/* Navigation stays distinct when displayed as the compact full-screen menu. */
+@media (max-width: 1400px) {
+  .nav-links {
+    gap: 0;
+    padding: 92px var(--page-pad);
+    font: 400 17px/1.2 "Outfit",sans-serif;
+  }
+  .nav-links > a,
+  .nav-links > a:not(.nav-cta) {
+    display: block;
+    width: min(100%,520px);
+    padding: 12px 0;
+    border-right: 0;
+    border-bottom: 1px solid rgba(243,238,226,.24);
+    font: 400 17px/1.2 "Outfit",sans-serif;
+  }
+  .nav-links .nav-cta {
+    display: inline-flex;
+    width: auto;
+    min-height: 38px;
+    padding: 0 12px;
+    margin: 18px 0 0;
+    border: 1px solid rgba(243,238,226,.5);
+    font: 400 17px/1.2 "Outfit",sans-serif;
+  }
+}
+@media (max-width: 760px) {
+  .nav-links,
+  .nav-links > a,
+  .nav-links > a:not(.nav-cta),
+  .nav-links .nav-cta {
+    font-size: 17px;
+    font-weight: 400;
+  }
+  .hero-screen .hero-copy {
+    width: 75vw;
+    margin-left: 0;
+  }
+  .hero-title {
+    font-size: clamp(30px,7.4vw,52px);
+    line-height: 1;
+    letter-spacing: -.055em;
+  }
+}
+@media (max-width: 380px) {
+  .hero-screen .hero-copy { width: 75vw; margin-left: 0; }
+  .hero-title { font-size: 28px; }
+}
