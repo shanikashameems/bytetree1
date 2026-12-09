@@ -152,6 +152,23 @@
     }
   }
 
+  const partnershipSection = document.getElementById("partnership");
+  if (partnershipSection) {
+    if ("IntersectionObserver" in window) {
+      const partnershipRevealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            partnershipSection.classList.add("partnership-is-visible");
+            partnershipRevealObserver.unobserve(partnershipSection);
+          }
+        });
+      }, { threshold: 0.16 });
+      partnershipRevealObserver.observe(partnershipSection);
+    } else {
+      partnershipSection.classList.add("partnership-is-visible");
+    }
+  }
+
   const metricCounters = Array.from(document.querySelectorAll("[data-counter]"));
   const animateMetric = counter => {
     const target = Number(counter.dataset.counter);
