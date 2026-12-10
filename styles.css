@@ -11850,3 +11850,55 @@ button {
     min-height: 250px;
   }
 }
+
+
+/* Place the full overlapping image composition on the right, beneath the hero copy. */
+@media (min-width: 1021px) {
+  .partnership-screen .partnership-content {
+    grid-template-columns: minmax(0,1fr);
+    grid-template-rows: auto minmax(0,1fr);
+    align-items: start;
+    gap: 18px;
+  }
+
+  .partnership-screen .partnership-info--headline-only {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    justify-content: flex-start;
+  }
+
+  .partnership-screen .partnership-photos {
+    width: min(58%,760px);
+    max-width: 760px;
+    height: min(360px,calc(100vh - 390px));
+    min-height: 250px;
+    justify-self: end;
+    align-self: start;
+    margin: 0;
+  }
+
+  .partnership-screen .partnership-photo-card-primary {
+    top: 0;
+    left: 0;
+    width: 52%;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .partnership-screen .partnership-photo-card-secondary {
+    top: 8%;
+    left: 43%;
+    right: auto;
+    width: 47%;
+    height: 84%;
+    aspect-ratio: auto;
+  }
+}
+
+@media (max-height: 760px) and (min-width: 1021px) {
+  .partnership-screen .partnership-photos {
+    height: 250px;
+    min-height: 250px;
+  }
+}
