@@ -10813,3 +10813,25 @@ button {
     transform: none !important;
   }
 }
+
+
+/* Keep the requested +20px headline and +5px offer typography on compact desktops too. */
+@media (min-width: 1021px) {
+  .partnership-screen .partnership-copy .screen-heading {
+    font-size: calc(clamp(38px,3.55vw,62px) + 20px);
+  }
+  .partnership-screen .partnership-details li strong {
+    font-size: clamp(17px,1.25vw,20px);
+  }
+  .partnership-screen .partnership-details li span {
+    font-size: clamp(15px,1.02vw,17px);
+  }
+}
+
+@media (max-width: 1200px) and (min-width: 1021px) {
+  .partnership-screen .partnership-copy .screen-heading {
+    font-size: calc(clamp(36px,3.4vw,46px) + 20px);
+  }
+  .partnership-screen .partnership-details li strong { font-size: 17px; }
+  .partnership-screen .partnership-details li span { font-size: 15px; }
+}
