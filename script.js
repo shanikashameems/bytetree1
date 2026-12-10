@@ -169,53 +169,7 @@
     }
   }
 
-  // Scroll-pinned card sequence: the left offer stays still while the portrait
-  // card rises over the article card; progress is reversible when scrolling upward.
-  const partnershipCards = document.getElementById("partnership");
-  if (partnershipCards) {
-    const primaryFrame = partnershipCards.querySelector(".partnership-photo-card-primary");
-    const secondaryFrame = partnershipCards.querySelector(".partnership-photo-card-secondary");
-    const desktopSequence = window.matchMedia("(min-width: 1021px)");
-    const scrollDistance = () => Math.max(1, window.innerHeight * 0.82);
-    let scrollFrame = 0;
-
-    const applyCardProgress = () => {
-      scrollFrame = 0;
-      if (!primaryFrame || !secondaryFrame) return;
-
-      const isInteractive = desktopSequence.matches && !reducedMotion;
-      partnershipCards.classList.toggle("partnership-static", !isInteractive);
-
-      if (!isInteractive) {
-        secondaryFrame.style.opacity = "1";
-        secondaryFrame.style.transform = "translate3d(0,0,0) scale(1)";
-        return;
-      }
-
-      const sectionTop = partnershipCards.getBoundingClientRect().top;
-      const progress = Math.max(0, Math.min(1, -sectionTop / scrollDistance()));
-      const eased = progress * progress * (3 - 2 * progress);
-
-      secondaryFrame.style.opacity = String(eased);
-      secondaryFrame.style.transform =
-        `translate3d(0,${(1 - eased) * 100}%,0) scale(${0.965 + eased * 0.035})`;
-      partnershipCards.style.setProperty("--partnership-progress", progress.toFixed(3));
-    };
-
-    const scheduleCardProgress = () => {
-      if (scrollFrame) return;
-      scrollFrame = window.requestAnimationFrame(applyCardProgress);
-    };
-
-    window.addEventListener("scroll", scheduleCardProgress, { passive: true });
-    window.addEventListener("resize", scheduleCardProgress, { passive: true });
-    if (typeof desktopSequence.addEventListener === "function") {
-      desktopSequence.addEventListener("change", scheduleCardProgress);
-    } else if (typeof desktopSequence.addListener === "function") {
-      desktopSequence.addListener(scheduleCardProgress);
-    }
-    applyCardProgress();
-  }
+  // Partnership visuals are displayed together; the offer now fits in one screen.
 
   const metricCounters = Array.from(document.querySelectorAll("[data-counter]"));
   const animateMetric = counter => {
