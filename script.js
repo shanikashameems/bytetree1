@@ -193,7 +193,7 @@
 
       partnershipCards.classList.remove("partnership-static");
       const sectionTop = partnershipCards.getBoundingClientRect().top;
-      const travel = Math.max(1, window.innerHeight * 0.68);
+      const travel = Math.max(1, window.innerHeight * 0.58);
       const progress = Math.max(0, Math.min(1, -sectionTop / travel));
       const eased = 1 - Math.pow(1 - progress, 3);
       secondaryCard.style.opacity = String(eased);
