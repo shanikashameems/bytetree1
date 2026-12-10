@@ -11221,3 +11221,311 @@ button {
     transform: none !important;
   }
 }
+
+
+/* Final partnership viewport lock: a 200vh track carries one 100vh sticky scene. */
+@media (min-width: 1021px) {
+  .partnership-screen {
+    position: relative;
+    display: block;
+    height: 200vh !important;
+    min-height: 200vh;
+    max-height: none;
+    padding: 0 var(--page-pad);
+    overflow: clip;
+    isolation: isolate;
+  }
+
+  .partnership-screen .screen-content {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    max-width: none;
+    height: 100vh;
+    min-height: 0;
+    margin: 0;
+    padding-top: 78px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+  }
+
+  .partnership-screen .partnership-content {
+    display: grid;
+    width: 100%;
+    height: 100%;
+    grid-template-columns: minmax(0,55fr) minmax(0,45fr);
+    align-items: center;
+    gap: clamp(24px,3vw,48px);
+  }
+
+  .partnership-screen .partnership-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    max-width: none;
+    padding: 14px 0 24px;
+    box-sizing: border-box;
+  }
+
+  .partnership-screen .partnership-copy,
+  .partnership-screen .partnership-details {
+    width: 100%;
+    max-width: none;
+    text-align: left;
+  }
+
+  .partnership-screen .partnership-copy .eyebrow {
+    display: block;
+    margin: 0 0 14px;
+    color: rgba(10,10,12,.72);
+    font: 700 10px/1.2 "Google Sans",sans-serif;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+  }
+
+  .partnership-screen .partnership-copy .screen-heading {
+    max-width: none;
+    margin: 0 0 13px;
+    color: #0a0a0c;
+    font: 600 clamp(54px,5.05vw,78px)/.92 "Google Sans","Product Sans","Outfit",sans-serif;
+    letter-spacing: -.085em;
+    text-align: left;
+    text-wrap: initial;
+  }
+
+  .partnership-screen .partnership-heading-line {
+    display: block;
+    white-space: nowrap;
+    text-align: left;
+  }
+
+  .partnership-screen .partnership-copy .screen-heading em {
+    color: #1746d1;
+    font-style: normal;
+    font-weight: 650;
+  }
+
+  .partnership-screen .partnership-copy .screen-description {
+    max-width: none;
+    margin: 0;
+    color: rgba(10,10,12,.7);
+    font: 400 clamp(13px,.98vw,16px)/1.4 "Google Sans",sans-serif;
+    text-align: left;
+  }
+
+  .partnership-screen .partnership-details {
+    margin: clamp(20px,3vh,30px) 0 0;
+    align-self: flex-start;
+  }
+
+  .partnership-screen .partnership-detail-kicker {
+    display: block;
+    margin: 0 0 13px;
+    color: #f3eee4;
+    text-align: left;
+  }
+
+  .partnership-screen .partnership-detail-kicker span {
+    display: inline-block;
+    padding: 7px 12px 6px;
+    background: #1746d1;
+    color: #f3eee4;
+    font: 700 10px/1.2 "Google Sans",sans-serif;
+    letter-spacing: .12em;
+  }
+
+  .partnership-screen .partnership-details ul {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: clamp(15px,2.05vh,20px);
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border: 0;
+  }
+
+  .partnership-screen .partnership-details li,
+  .partnership-screen .partnership-details li + li {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    white-space: nowrap;
+    text-align: left;
+  }
+
+  .partnership-screen .partnership-details li::before {
+    content: "";
+    flex: 0 0 9px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #53627c;
+  }
+
+  .partnership-screen .partnership-details li strong {
+    display: block;
+    margin: 0;
+    color: #0a0a0c;
+    font: 600 clamp(16px,1.35vw,20px)/1.2 "Google Sans",sans-serif;
+    letter-spacing: -.03em;
+    white-space: nowrap;
+  }
+
+  .partnership-screen .partnership-details li span { display: none; }
+
+  .partnership-screen .partnership-info .partnership-cta {
+    align-self: flex-start;
+    margin-top: clamp(22px,3vh,30px);
+    min-height: 40px;
+    height: 40px;
+    padding: 0 16px;
+    gap: 18px;
+    border-radius: 4px !important;
+    flex-shrink: 0;
+  }
+
+  .partnership-screen .partnership-photos {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: min(500px,calc(100vh - 130px));
+    min-height: 0;
+    max-width: 560px;
+    justify-self: end;
+    align-self: center;
+    overflow: visible;
+    isolation: isolate;
+  }
+
+  .partnership-screen .partnership-photo-card {
+    position: absolute;
+    display: block;
+    margin: 0;
+    padding: 8px;
+    overflow: hidden;
+    box-sizing: border-box;
+    background: #faf8f4;
+    border: 1px solid rgba(255,255,255,.98);
+    border-radius: 24px;
+    box-shadow:
+      0 22px 50px rgba(91,83,65,.13),
+      0 6px 16px rgba(91,83,65,.06),
+      inset 0 1px 0 rgba(255,255,255,1),
+      inset 0 0 0 1px rgba(255,255,255,.62);
+    backface-visibility: hidden;
+    will-change: transform,opacity;
+  }
+
+  .partnership-screen .partnership-photo-card::after {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border: 1px solid rgba(255,255,255,.72);
+    border-radius: 17px;
+    pointer-events: none;
+  }
+
+  .partnership-screen .partnership-photo-card img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 16px;
+    background: #f7f5ef;
+  }
+
+  .partnership-screen .partnership-photo-card-primary {
+    z-index: 1;
+    top: 50%;
+    left: 0;
+    width: min(320px,61%);
+    height: min(440px,92%);
+    opacity: 1;
+    visibility: visible;
+    transform: translate3d(0,-50%,0);
+    animation: partnershipPrimaryEntrance 720ms cubic-bezier(.22,1,.36,1) both;
+  }
+
+  .partnership-screen .partnership-photo-card-secondary {
+    z-index: 2;
+    top: 50%;
+    left: min(275px,52%);
+    right: auto;
+    width: min(260px,49%);
+    height: min(350px,74%);
+    opacity: 0;
+    visibility: visible;
+    transform: translate3d(0,calc(-50% + 120px),0) scale(.98);
+    transition: none;
+  }
+
+  @keyframes partnershipPrimaryEntrance {
+    from { opacity: .65; transform: translate3d(0,calc(-50% + 12px),0); }
+    to { opacity: 1; transform: translate3d(0,-50%,0); }
+  }
+}
+
+/* At narrower desktop widths the card pair scales proportionally, never below the viewport. */
+@media (max-width: 1200px) and (min-width: 1021px) {
+  .partnership-screen .partnership-content {
+    grid-template-columns: minmax(0,55fr) minmax(0,45fr);
+    gap: 20px;
+  }
+  .partnership-screen .partnership-copy .screen-heading {
+    font-size: clamp(48px,4.7vw,60px);
+  }
+  .partnership-screen .partnership-details li strong {
+    font-size: clamp(15px,1.35vw,17px);
+  }
+  .partnership-screen .partnership-photos {
+    height: min(470px,calc(100vh - 130px));
+  }
+  .partnership-screen .partnership-photo-card-primary {
+    width: min(290px,61%);
+    height: min(410px,92%);
+  }
+  .partnership-screen .partnership-photo-card-secondary {
+    left: min(245px,52%);
+    width: min(235px,49%);
+    height: min(330px,74%);
+  }
+}
+
+@media (max-height: 760px) and (min-width: 1021px) {
+  .partnership-screen .partnership-info { padding-top: 4px; padding-bottom: 8px; }
+  .partnership-screen .partnership-copy .screen-heading { font-size: clamp(46px,4.3vw,60px); }
+  .partnership-screen .partnership-details { margin-top: 15px; }
+  .partnership-screen .partnership-details ul { gap: 12px; }
+  .partnership-screen .partnership-details li strong { font-size: 16px; }
+  .partnership-screen .partnership-info .partnership-cta { margin-top: 18px; }
+  .partnership-screen .partnership-photos { height: calc(100vh - 110px); }
+}
+
+/* Keep the mobile/tablet flow natural; the scroll-linked pin is desktop-only. */
+@media (max-width: 1020px) {
+  .partnership-screen { height: auto !important; min-height: 100svh; overflow: visible; }
+  .partnership-screen .screen-content { position: relative; top: auto; height: auto !important; padding-top: 0; }
+  .partnership-screen .partnership-details li span { display: none; }
+  .partnership-screen .partnership-photo-card-primary,
+  .partnership-screen .partnership-photo-card-secondary {
+    opacity: 1 !important;
+    visibility: visible;
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .partnership-screen .partnership-photo-card-primary { animation: none !important; }
+}
