@@ -11529,3 +11529,45 @@ button {
 @media (prefers-reduced-motion: reduce) {
   .partnership-screen .partnership-photo-card-primary { animation: none !important; }
 }
+
+
+/* Final alignment pass: tighten the section transition and anchor the offer list to the left column. */
+@media (min-width: 1021px) {
+  .partnership-screen .screen-content {
+    padding-top: 30px;
+  }
+
+  .partnership-screen .partnership-info {
+    justify-content: center;
+    padding-top: 0;
+    padding-bottom: 18px;
+  }
+
+  .partnership-screen .partnership-copy .screen-heading {
+    margin-top: -8px;
+  }
+
+  .partnership-screen .partnership-details {
+    width: 100%;
+    margin-left: 0;
+    margin-right: auto;
+    align-self: flex-start;
+  }
+
+  .partnership-screen .partnership-details ul {
+    width: 100%;
+    align-items: flex-start;
+    justify-content: flex-start;
+    margin: 0;
+    padding: 0;
+  }
+
+  .partnership-screen .partnership-details li,
+  .partnership-screen .partnership-details li + li {
+    align-self: flex-start;
+    justify-content: flex-start;
+    margin: 0;
+    padding-left: 0;
+    text-align: left;
+  }
+}
