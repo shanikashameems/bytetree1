@@ -171,7 +171,7 @@
 
   // Partnership visuals are displayed together; the offer now fits in one screen.
 
-  // Scroll-linked overlap: the partnership copy remains pinned while card two rises.
+  // One 200vh track contains a single 100vh sticky scene; card two follows track progress.
   const partnershipCards = document.getElementById("partnership");
   if (partnershipCards) {
     const primaryCard = partnershipCards.querySelector(".partnership-photo-card-primary");
@@ -184,21 +184,26 @@
       partnershipFrame = 0;
       if (!primaryCard || !secondaryCard) return;
 
+      primaryCard.style.opacity = "1";
+      primaryCard.style.visibility = "visible";
+
       if (!desktopPin.matches || reducedMotionPreference.matches) {
         partnershipCards.classList.add("partnership-static");
+        secondaryCard.style.visibility = "visible";
         secondaryCard.style.opacity = "1";
-        secondaryCard.style.transform = "translate3d(0,0,0) scale(1)";
+        secondaryCard.style.transform = "translate3d(0,-50%,0) scale(1)";
         return;
       }
 
       partnershipCards.classList.remove("partnership-static");
+      secondaryCard.style.visibility = "visible";
       const sectionTop = partnershipCards.getBoundingClientRect().top;
-      const travel = Math.max(1, window.innerHeight * 0.58);
-      const progress = Math.max(0, Math.min(1, -sectionTop / travel));
+      const progress = Math.max(0, Math.min(1, -sectionTop / Math.max(1, window.innerHeight)));
       const eased = 1 - Math.pow(1 - progress, 3);
+      const offset = (1 - eased) * 120;
       secondaryCard.style.opacity = String(eased);
       secondaryCard.style.transform =
-        `translate3d(0,${(1 - eased) * 110}%,0) scale(${0.965 + eased * 0.035})`;
+        `translate3d(0,calc(-50% + ${offset}px),0) scale(${0.98 + eased * 0.02})`;
     };
 
     const schedulePartnershipProgress = () => {
