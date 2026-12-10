@@ -171,6 +171,54 @@
 
   // Partnership visuals are displayed together; the offer now fits in one screen.
 
+  // Scroll-linked overlap: the partnership copy remains pinned while card two rises.
+  const partnershipCards = document.getElementById("partnership");
+  if (partnershipCards) {
+    const primaryCard = partnershipCards.querySelector(".partnership-photo-card-primary");
+    const secondaryCard = partnershipCards.querySelector(".partnership-photo-card-secondary");
+    const desktopPin = window.matchMedia("(min-width: 1021px)");
+    const reducedMotionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let partnershipFrame = 0;
+
+    const renderPartnershipProgress = () => {
+      partnershipFrame = 0;
+      if (!primaryCard || !secondaryCard) return;
+
+      if (!desktopPin.matches || reducedMotionPreference.matches) {
+        partnershipCards.classList.add("partnership-static");
+        secondaryCard.style.opacity = "1";
+        secondaryCard.style.transform = "translate3d(0,0,0) scale(1)";
+        return;
+      }
+
+      partnershipCards.classList.remove("partnership-static");
+      const sectionTop = partnershipCards.getBoundingClientRect().top;
+      const travel = Math.max(1, window.innerHeight * 0.68);
+      const progress = Math.max(0, Math.min(1, -sectionTop / travel));
+      const eased = 1 - Math.pow(1 - progress, 3);
+      secondaryCard.style.opacity = String(eased);
+      secondaryCard.style.transform =
+        `translate3d(0,${(1 - eased) * 110}%,0) scale(${0.965 + eased * 0.035})`;
+    };
+
+    const schedulePartnershipProgress = () => {
+      if (partnershipFrame) return;
+      partnershipFrame = window.requestAnimationFrame(renderPartnershipProgress);
+    };
+
+    window.addEventListener("scroll", schedulePartnershipProgress, { passive: true });
+    window.addEventListener("resize", schedulePartnershipProgress, { passive: true });
+    if (typeof desktopPin.addEventListener === "function") {
+      desktopPin.addEventListener("change", schedulePartnershipProgress);
+    } else if (typeof desktopPin.addListener === "function") {
+      desktopPin.addListener(schedulePartnershipProgress);
+    }
+    if (typeof reducedMotionPreference.addEventListener === "function") {
+      reducedMotionPreference.addEventListener("change", schedulePartnershipProgress);
+    }
+    renderPartnershipProgress();
+  }
+
   const metricCounters = Array.from(document.querySelectorAll("[data-counter]"));
   const animateMetric = counter => {
     const target = Number(counter.dataset.counter);
