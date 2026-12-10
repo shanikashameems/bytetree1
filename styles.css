@@ -12205,3 +12205,54 @@ button {
     transform: none;
   }
 }
+
+
+/* Image cards removed: restore a clean, full-width partnership information layout. */
+@media (min-width: 1021px) {
+  .partnership-screen {
+    height: auto !important;
+    min-height: 100svh;
+    overflow: visible;
+  }
+
+  .partnership-screen .screen-content.partnership-content {
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    grid-template-rows: auto auto;
+    height: auto;
+    min-height: calc(100svh - 132px);
+    gap: clamp(22px,3vh,34px);
+  }
+
+  .partnership-screen .partnership-lower {
+    display: block;
+    width: 100%;
+    min-height: 0;
+  }
+
+  .partnership-screen .partnership-info--headline-only {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+  }
+
+  .partnership-screen .partnership-info--headline-only .partnership-copy {
+    max-width: 760px;
+  }
+
+  .partnership-screen .partnership-photos {
+    display: none !important;
+  }
+}
+
+@media (max-width: 1020px) {
+  .partnership-screen .partnership-lower {
+    display: block;
+    width: 100%;
+  }
+
+  .partnership-screen .partnership-photos {
+    display: none !important;
+  }
+}
