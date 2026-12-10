@@ -11679,3 +11679,57 @@ button {
     margin-top: 14px;
   }
 }
+
+
+/* Headline-only College Partnerships hero. Card markup and scroll animation remain untouched. */
+@media (min-width: 1021px) {
+  .partnership-screen .partnership-content {
+    grid-template-columns: minmax(0,55fr) minmax(0,45fr);
+    align-items: center;
+  }
+
+  .partnership-screen .partnership-info--headline-only {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    padding: 0;
+  }
+
+  .partnership-screen .partnership-info--headline-only .partnership-copy {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+
+  .partnership-screen .partnership-info--headline-only .screen-heading {
+    max-width: none;
+    margin: 0;
+    font-size: calc(clamp(54px,5.05vw,78px) + 10px);
+    line-height: .92;
+    text-align: left;
+  }
+}
+
+@media (max-width: 1200px) and (min-width: 1021px) {
+  .partnership-screen .partnership-info--headline-only .screen-heading {
+    font-size: calc(clamp(48px,4.7vw,60px) + 10px);
+  }
+}
+
+@media (max-width: 1020px) {
+  .partnership-screen .partnership-info--headline-only {
+    display: block;
+    width: 100%;
+    height: auto;
+    padding: 0;
+  }
+
+  .partnership-screen .partnership-info--headline-only .screen-heading {
+    margin: 0;
+    font-size: calc(clamp(42px,7.2vw,66px) + 10px);
+    line-height: .94;
+  }
+}
