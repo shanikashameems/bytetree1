@@ -11770,3 +11770,31 @@ button {
     aspect-ratio: 9 / 17.3;
   }
 }
+
+
+/* Partnership hero supporting line and compact blue information card. */
+.partnership-screen .partnership-info--headline-only .partnership-supporting-copy {
+  margin: 15px 0 0;
+  max-width: 440px;
+  color: rgba(10,10,12,.76);
+  font: 400 clamp(15px,1.12vw,18px)/1.45 "Google Sans","Product Sans",sans-serif;
+  letter-spacing: -.02em;
+}
+.partnership-screen .partnership-info--headline-only .partnership-provides-card {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 25px;
+  padding: 13px 18px;
+  border-radius: 5px;
+  background: #1746d1;
+  color: #f3eee2;
+  font: 600 14px/1.2 "Google Sans","Product Sans",sans-serif;
+  letter-spacing: -.01em;
+  box-shadow: 0 8px 20px rgba(23,70,209,.16);
+}
+@media (max-width: 1020px) {
+  .partnership-screen .partnership-info--headline-only .partnership-supporting-copy {
+    max-width: 520px;
+    font-size: 16px;
+  }
+}
