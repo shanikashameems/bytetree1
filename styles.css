@@ -10301,3 +10301,24 @@ body.hero-cta-ready .hero-screen .hero-actions .hero-community-cta {
   }
 }
 
+
+
+/* ByteTree global type system: Google Sans throughout the entire site. */
+:root {
+  --display: "Google Sans", sans-serif;
+  --body: "Google Sans", sans-serif;
+  --script: "Google Sans", sans-serif;
+}
+
+html,
+body,
+body *:not(svg):not(svg *) {
+  font-family: "Google Sans", sans-serif !important;
+}
+
+input,
+textarea,
+select,
+button {
+  font-family: "Google Sans", sans-serif !important;
+}
