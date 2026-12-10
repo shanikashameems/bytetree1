@@ -12256,3 +12256,65 @@ button {
     display: none !important;
   }
 }
+
+
+/* Final College Partnerships typography, spacing and CTA sizing refinement. */
+.partnership-screen {
+  padding-top: 40px !important;
+}
+
+@media (min-width: 1021px) {
+  .partnership-screen .screen-content.partnership-content {
+    gap: 30px;
+  }
+
+  .partnership-screen .partnership-heading-block .screen-heading {
+    font-size: calc(clamp(48px,5.05vw,76px) + 15px);
+  }
+
+  .partnership-screen .partnership-benefits {
+    font-size: clamp(23px,calc(.98vw + 10px),25px);
+    line-height: 1.42;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 1020px) {
+  .partnership-screen .partnership-heading-block .screen-heading {
+    font-size: calc(clamp(42px,7.2vw,66px) + 15px);
+  }
+
+  .partnership-screen .partnership-benefits {
+    font-size: 24px;
+    line-height: 1.42;
+    gap: 11px;
+  }
+}
+
+.partnership-screen .partnership-cta {
+  min-height: 66px;
+  height: 66px;
+  padding: 0 34px;
+  font-size: 18px;
+  font-weight: 650;
+  gap: 15px;
+  background: #1746d1;
+  border-color: #1746d1;
+  color: #f3eee2;
+}
+
+.partnership-screen .partnership-cta:hover,
+.partnership-screen .partnership-cta:focus-visible:hover {
+  background: #f3eee2;
+  border-color: #f3eee2;
+  color: #1746d1;
+}
+
+@media (max-width: 760px) {
+  .partnership-screen .partnership-cta {
+    min-height: 62px;
+    height: 62px;
+    padding: 0 27px;
+    font-size: 16px;
+  }
+}
