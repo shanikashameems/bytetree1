@@ -11916,3 +11916,113 @@ button {
     transform: translateX(14px);
   }
 }
+
+
+/* College partnership benefits and homepage-style interactive CTA. */
+.partnership-screen .partnership-benefits {
+  display: grid;
+  gap: 11px;
+  margin: 22px 0 0;
+  padding: 0 0 0 21px;
+  color: rgba(10,10,12,.82);
+  font: 400 15px/1.45 "Google Sans","Product Sans",sans-serif;
+  letter-spacing: -.015em;
+}
+
+.partnership-screen .partnership-benefits li {
+  padding-left: 2px;
+}
+
+.partnership-screen .partnership-cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 54px;
+  height: 54px;
+  margin-top: 25px;
+  padding: 0 25px;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid #1746d1;
+  border-radius: 5px;
+  background: #1746d1;
+  color: #f3eee2;
+  box-shadow: 0 4px 16px rgba(23,70,209,.16);
+  font: 600 15px/1 "Google Sans","Product Sans",sans-serif;
+  letter-spacing: -.015em;
+  text-decoration: none;
+  transition:
+    transform 180ms cubic-bezier(.22,1,.36,1),
+    background-color 280ms ease,
+    border-color 280ms ease,
+    color 280ms ease,
+    box-shadow 280ms ease;
+}
+
+.partnership-screen .partnership-cta::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: -70%;
+  left: -75%;
+  width: 48%;
+  height: 240%;
+  pointer-events: none;
+  background: linear-gradient(105deg,transparent 0%,rgba(255,255,255,.04) 30%,rgba(255,255,255,.42) 50%,rgba(255,255,255,.04) 70%,transparent 100%);
+  transform: translateX(-140%) rotate(15deg);
+  transition: transform 680ms cubic-bezier(.22,1,.36,1);
+}
+
+.partnership-screen .partnership-cta > span {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  transition: transform 260ms cubic-bezier(.22,1,.36,1);
+}
+
+.partnership-screen .partnership-cta:hover {
+  transform: translateY(-2px);
+  border-color: #f3eee2;
+  background: #f3eee2;
+  color: #1746d1;
+  box-shadow: 0 8px 24px rgba(23,70,209,.14), 0 1px 0 rgba(255,255,255,.8) inset;
+}
+
+.partnership-screen .partnership-cta:hover::before {
+  transform: translateX(430%) rotate(15deg);
+}
+
+.partnership-screen .partnership-cta:hover > span {
+  transform: translateX(4px);
+}
+
+.partnership-screen .partnership-cta:active {
+  transform: scale(.97);
+}
+
+.partnership-screen .partnership-cta:focus-visible {
+  outline: 2px solid #1746d1;
+  outline-offset: 4px;
+}
+
+@media (max-width: 1020px) {
+  .partnership-screen .partnership-benefits {
+    gap: 9px;
+    margin-top: 19px;
+    font-size: 14px;
+  }
+
+  .partnership-screen .partnership-cta {
+    margin-top: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .partnership-screen .partnership-cta,
+  .partnership-screen .partnership-cta::before,
+  .partnership-screen .partnership-cta > span {
+    transition: none !important;
+  }
+}
