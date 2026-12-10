@@ -11762,3 +11762,11 @@ button {
     transform: none;
   }
 }
+
+
+/* Slightly taller partnership image cards, preserving their overlapping layout. */
+@media (min-width: 1021px) {
+  .partnership-screen .partnership-photo-card {
+    aspect-ratio: 9 / 17.3;
+  }
+}
