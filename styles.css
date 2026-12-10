@@ -11571,3 +11571,111 @@ button {
     text-align: left;
   }
 }
+
+
+/* Partnership content fills the sticky viewport from a deliberate 30px nav offset to the bottom edge. */
+@media (min-width: 1021px) {
+  .partnership-screen .screen-content {
+    height: 100vh;
+    min-height: 0;
+    padding: 118px 0 30px;
+    box-sizing: border-box;
+    align-items: stretch;
+  }
+
+  .partnership-screen .partnership-content {
+    height: 100%;
+    min-height: 0;
+    align-items: stretch;
+  }
+
+  .partnership-screen .partnership-info {
+    height: 100%;
+    min-height: 0;
+    padding: 0;
+    justify-content: flex-start;
+    align-items: stretch;
+  }
+
+  .partnership-screen .partnership-copy {
+    flex: 0 0 auto;
+    margin: 0;
+  }
+
+  .partnership-screen .partnership-copy .screen-heading {
+    margin-top: 0;
+    margin-bottom: 14px;
+  }
+
+  .partnership-screen .partnership-details {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+    width: 100%;
+    margin: clamp(22px,3vh,30px) 0 0;
+    align-self: stretch;
+  }
+
+  .partnership-screen .partnership-detail-kicker {
+    flex: 0 0 auto;
+    margin-bottom: 12px;
+  }
+
+  .partnership-screen .partnership-details ul {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: flex-start;
+    gap: 0;
+    width: 100%;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+  }
+
+  .partnership-screen .partnership-details li,
+  .partnership-screen .partnership-details li + li {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    align-self: flex-start;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    text-align: left;
+  }
+
+  .partnership-screen .partnership-info .partnership-cta {
+    flex: 0 0 auto;
+    align-self: flex-start;
+    margin-top: 22px;
+    margin-bottom: 0;
+  }
+
+  .partnership-screen .partnership-photos {
+    height: 100%;
+    max-height: calc(100vh - 148px);
+    align-self: center;
+  }
+}
+
+@media (max-height: 760px) and (min-width: 1021px) {
+  .partnership-screen .screen-content {
+    padding-top: 108px;
+    padding-bottom: 22px;
+  }
+  .partnership-screen .partnership-details {
+    margin-top: 16px;
+  }
+  .partnership-screen .partnership-details ul {
+    justify-content: space-around;
+  }
+  .partnership-screen .partnership-info .partnership-cta {
+    margin-top: 14px;
+  }
+}
