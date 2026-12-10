@@ -154,19 +154,22 @@
 
   const partnershipSection = document.getElementById("partnership");
   if (partnershipSection) {
-    if ("IntersectionObserver" in window) {
-      const partnershipRevealObserver = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          partnershipSection.classList.toggle("partnership-is-visible", entry.isIntersecting);
-        });
-      }, { threshold: 0.16 });
-      partnershipRevealObserver.observe(partnershipSection);
-    } else {
-      partnershipSection.classList.add("partnership-is-visible");
-    }
-  }
+    const updatePartnershipSequence = () => {
+      if (reducedMotion) {
+        partnershipSection.classList.add("partnership-second-visible");
+        return;
+      }
 
-  // Partnership visuals are displayed together; the offer now fits in one screen.
+      const rect = partnershipSection.getBoundingClientRect();
+      const travel = Math.max(1, partnershipSection.offsetHeight - window.innerHeight);
+      const progress = Math.min(1, Math.max(0, (window.innerHeight - rect.top) / travel));
+      partnershipSection.classList.toggle("partnership-second-visible", progress >= 0.28);
+    };
+
+    window.addEventListener("scroll", updatePartnershipSequence, { passive: true });
+    window.addEventListener("resize", updatePartnershipSequence);
+    updatePartnershipSequence();
+  }
 
   const metricCounters = Array.from(document.querySelectorAll("[data-counter]"));
   const animateMetric = counter => {
