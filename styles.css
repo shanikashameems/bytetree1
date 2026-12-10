@@ -11902,3 +11902,17 @@ button {
     min-height: 250px;
   }
 }
+
+
+/* Nudge the partnership image composition further toward the right edge on desktop. */
+@media (min-width: 1021px) {
+  .partnership-screen .partnership-photos {
+    transform: translateX(32px);
+  }
+}
+
+@media (max-width: 1200px) and (min-width: 1021px) {
+  .partnership-screen .partnership-photos {
+    transform: translateX(14px);
+  }
+}
