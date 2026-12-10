@@ -171,57 +171,52 @@
 
   // Partnership visuals are displayed together; the offer now fits in one screen.
 
-  // One 200vh track contains a single 100vh sticky scene; card two follows track progress.
+  // Scroll-pinned card sequence: the left offer stays still while the portrait
+  // card rises over the article card; progress is reversible when scrolling upward.
   const partnershipCards = document.getElementById("partnership");
   if (partnershipCards) {
-    const primaryCard = partnershipCards.querySelector(".partnership-photo-card-primary");
-    const secondaryCard = partnershipCards.querySelector(".partnership-photo-card-secondary");
-    const desktopPin = window.matchMedia("(min-width: 1021px)");
-    const reducedMotionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let partnershipFrame = 0;
+    const primaryFrame = partnershipCards.querySelector(".partnership-photo-card-primary");
+    const secondaryFrame = partnershipCards.querySelector(".partnership-photo-card-secondary");
+    const desktopSequence = window.matchMedia("(min-width: 1021px)");
+    const scrollDistance = () => Math.max(1, window.innerHeight * 0.82);
+    let scrollFrame = 0;
 
-    const renderPartnershipProgress = () => {
-      partnershipFrame = 0;
-      if (!primaryCard || !secondaryCard) return;
+    const applyCardProgress = () => {
+      scrollFrame = 0;
+      if (!primaryFrame || !secondaryFrame) return;
 
-      primaryCard.style.opacity = "1";
-      primaryCard.style.visibility = "visible";
+      const isInteractive = desktopSequence.matches && !reducedMotion;
+      partnershipCards.classList.toggle("partnership-static", !isInteractive);
 
-      if (!desktopPin.matches || reducedMotionPreference.matches) {
-        partnershipCards.classList.add("partnership-static");
-        secondaryCard.style.visibility = "visible";
-        secondaryCard.style.opacity = "1";
-        secondaryCard.style.transform = "translate3d(0,-50%,0) scale(1)";
+      if (!isInteractive) {
+        secondaryFrame.style.opacity = "1";
+        secondaryFrame.style.transform = "translate3d(0,0,0) scale(1)";
         return;
       }
 
-      partnershipCards.classList.remove("partnership-static");
-      secondaryCard.style.visibility = "visible";
       const sectionTop = partnershipCards.getBoundingClientRect().top;
-      const progress = Math.max(0, Math.min(1, -sectionTop / Math.max(1, window.innerHeight)));
-      const eased = 1 - Math.pow(1 - progress, 3);
-      const offset = (1 - eased) * 120;
-      secondaryCard.style.opacity = String(eased);
-      secondaryCard.style.transform =
-        `translate3d(0,calc(-50% + ${offset}px),0) scale(${0.98 + eased * 0.02})`;
+      const progress = Math.max(0, Math.min(1, -sectionTop / scrollDistance()));
+      const eased = progress * progress * (3 - 2 * progress);
+
+      secondaryFrame.style.opacity = String(eased);
+      secondaryFrame.style.transform =
+        `translate3d(0,${(1 - eased) * 100}%,0) scale(${0.965 + eased * 0.035})`;
+      partnershipCards.style.setProperty("--partnership-progress", progress.toFixed(3));
     };
 
-    const schedulePartnershipProgress = () => {
-      if (partnershipFrame) return;
-      partnershipFrame = window.requestAnimationFrame(renderPartnershipProgress);
+    const scheduleCardProgress = () => {
+      if (scrollFrame) return;
+      scrollFrame = window.requestAnimationFrame(applyCardProgress);
     };
 
-    window.addEventListener("scroll", schedulePartnershipProgress, { passive: true });
-    window.addEventListener("resize", schedulePartnershipProgress, { passive: true });
-    if (typeof desktopPin.addEventListener === "function") {
-      desktopPin.addEventListener("change", schedulePartnershipProgress);
-    } else if (typeof desktopPin.addListener === "function") {
-      desktopPin.addListener(schedulePartnershipProgress);
+    window.addEventListener("scroll", scheduleCardProgress, { passive: true });
+    window.addEventListener("resize", scheduleCardProgress, { passive: true });
+    if (typeof desktopSequence.addEventListener === "function") {
+      desktopSequence.addEventListener("change", scheduleCardProgress);
+    } else if (typeof desktopSequence.addListener === "function") {
+      desktopSequence.addListener(scheduleCardProgress);
     }
-    if (typeof reducedMotionPreference.addEventListener === "function") {
-      reducedMotionPreference.addEventListener("change", schedulePartnershipProgress);
-    }
-    renderPartnershipProgress();
+    applyCardProgress();
   }
 
   const metricCounters = Array.from(document.querySelectorAll("[data-counter]"));
