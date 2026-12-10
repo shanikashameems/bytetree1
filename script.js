@@ -157,10 +157,7 @@
     if ("IntersectionObserver" in window) {
       const partnershipRevealObserver = new IntersectionObserver(entries => {
         entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            partnershipSection.classList.add("partnership-is-visible");
-            partnershipRevealObserver.unobserve(partnershipSection);
-          }
+          partnershipSection.classList.toggle("partnership-is-visible", entry.isIntersecting);
         });
       }, { threshold: 0.16 });
       partnershipRevealObserver.observe(partnershipSection);
