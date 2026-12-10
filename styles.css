@@ -9407,3 +9407,116 @@ body.hero-cta-ready .hero-screen .hero-actions .hero-community-cta {
 
   .partnership-screen .partnership-photos { gap: 10px; }
 }
+
+
+/* Final partnership copy: five substantial offers, left aligned and unnumbered. */
+/* Remove another 20px from the About-to-partnership transition: 18px bottom + 2px top. */
+@media (min-width: 761px) {
+  .about-screen {
+    padding-bottom: 0 !important;
+  }
+}
+
+.partnership-screen {
+  padding-top: 106px; /* 78px fixed header + 28px breathing room */
+}
+
+.partnership-screen .partnership-details {
+  margin-top: clamp(18px,2.2vh,26px);
+  text-align: left;
+}
+
+.partnership-screen .partnership-detail-kicker {
+  margin-bottom: 10px;
+  text-align: left;
+}
+
+.partnership-screen .partnership-detail-kicker span {
+  padding: 10px 14px 9px;
+}
+
+.partnership-screen .partnership-details ul {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  border-top: 1px solid rgba(18,36,75,.17);
+  border-bottom: 1px solid rgba(18,36,75,.17);
+}
+
+.partnership-screen .partnership-details li,
+.partnership-screen .partnership-details li + li {
+  display: block;
+  width: 100%;
+  padding: 10px 0 11px;
+  border: 0;
+  text-align: left;
+}
+
+.partnership-screen .partnership-details li + li {
+  border-top: 1px solid rgba(18,36,75,.12);
+}
+
+.partnership-screen .partnership-details li div {
+  width: 100%;
+  text-align: left;
+}
+
+.partnership-screen .partnership-details li strong {
+  display: block;
+  margin: 0 0 3px;
+  color: #12244b;
+  font: 650 clamp(16px,1.22vw,20px)/1.2 "Outfit",sans-serif;
+  letter-spacing: -.035em;
+  text-align: left;
+}
+
+.partnership-screen .partnership-details li div > span {
+  display: block;
+  max-width: 66ch;
+  color: rgba(18,36,75,.68);
+  font: 400 clamp(12px,.88vw,14px)/1.42 "Outfit",sans-serif;
+  text-align: left;
+}
+
+/* The offers reveal as one coherent editorial list, never as a numbered checklist. */
+.partnership-screen .partnership-details li div {
+  padding-left: 0;
+}
+
+@media (max-width: 1100px) and (min-width: 761px) {
+  .partnership-screen {
+    padding-top: 106px;
+  }
+
+  .partnership-screen .partnership-details li {
+    padding: 9px 0;
+  }
+
+  .partnership-screen .partnership-details li strong {
+    font-size: 16px;
+  }
+
+  .partnership-screen .partnership-details li div > span {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 760px) {
+  .partnership-screen .partnership-details {
+    margin-top: 18px;
+  }
+
+  .partnership-screen .partnership-details li,
+  .partnership-screen .partnership-details li + li {
+    display: block;
+    padding: 12px 0;
+  }
+
+  .partnership-screen .partnership-details li strong {
+    font-size: 15px;
+  }
+
+  .partnership-screen .partnership-details li div > span {
+    font-size: 12px;
+  }
+}
