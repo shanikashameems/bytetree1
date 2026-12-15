@@ -13373,3 +13373,37 @@ button {
   .feedback-person span { font-size: 9px !important; }
   .feedback-card-copy p { font-size: 11px !important; }
 }
+
+
+/* Keep every feedback card fully visible across the viewport; no edge fade or ivory mask. */
+.feedback-carousel {
+  width: 100vw !important;
+  max-width: none !important;
+  margin-left: calc(50% - 50vw) !important;
+  margin-right: calc(50% - 50vw) !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+.feedback-lane {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+.feedback-viewport {
+  overflow: hidden !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+.feedback-track {
+  gap: 14px !important;
+}
+@media (max-width: 760px) {
+  .feedback-carousel {
+    width: 100vw !important;
+    margin-left: calc(50% - 50vw) !important;
+    margin-right: calc(50% - 50vw) !important;
+  }
+  .feedback-lane {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+}
