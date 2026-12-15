@@ -154,9 +154,25 @@
 
   const partnershipSection = document.getElementById("partnership");
   if (partnershipSection) {
-    const updatePartnershipPhotos = () => {
-      if (window.innerWidth <= 1020) return;
+    if (window.innerWidth <= 1020) {
+      // On phones/tablets, reveal the overlapping second photo when the section enters view.
+      if ("IntersectionObserver" in window && !reducedMotion) {
+        const mobilePartnershipObserver = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              partnershipSection.classList.add("partnership-second-visible");
+              mobilePartnershipObserver.unobserve(partnershipSection);
+            }
+          });
+        }, { threshold: 0.18 });
+        mobilePartnershipObserver.observe(partnershipSection);
+      } else {
+        partnershipSection.classList.add("partnership-second-visible");
+      }
+      return;
+    }
 
+    const updatePartnershipPhotos = () => {
       const sectionTop = partnershipSection.getBoundingClientRect().top;
       const scrollableDistance = Math.max(
         partnershipSection.offsetHeight - window.innerHeight,
