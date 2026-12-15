@@ -13158,3 +13158,89 @@ button {
   .feedback-person strong { font-size: 12px !important; }
   .feedback-card-copy p { font-size: 11px !important; }
 }
+
+
+/* Full-bleed feedback stage with high-contrast, more readable cards. */
+.testimonials-screen {
+  background: #f3eee2 !important;
+}
+.feedback-carousel {
+  width: 100vw !important;
+  max-width: none !important;
+  margin-left: calc(50% - 50vw) !important;
+  padding: 34px 0 !important;
+  border-radius: 0 !important;
+  background: #1746d1 !important;
+  box-shadow: none !important;
+  gap: 22px !important;
+}
+.feedback-lane {
+  padding: 0 64px !important;
+}
+.feedback-viewport {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 1%, #000 99%, transparent 100%) !important;
+  mask-image: linear-gradient(90deg, transparent 0, #000 1%, #000 99%, transparent 100%) !important;
+}
+.feedback-track { gap: 18px !important; }
+.feedback-card {
+  flex-basis: 480px !important;
+  width: 480px !important;
+  min-height: 210px !important;
+  padding: 26px 28px !important;
+  gap: 20px !important;
+  border: 1px solid rgba(255,255,255,.95) !important;
+  border-radius: 18px !important;
+  background: #f3eee2 !important;
+  box-shadow: 0 18px 42px rgba(5,19,72,.28), 0 3px 9px rgba(5,19,72,.14) !important;
+}
+.feedback-avatar {
+  width: 78px !important;
+  height: 78px !important;
+  flex-basis: 78px !important;
+  border: 3px solid #fff !important;
+  box-shadow: 0 4px 14px rgba(18,36,75,.16) !important;
+}
+.feedback-person { gap: 5px 10px !important; margin-bottom: 10px !important; }
+.feedback-person strong { font-size: 24px !important; line-height: 1.15 !important; }
+.feedback-person span { font-size: 20px !important; line-height: 1.25 !important; }
+.feedback-card-copy p {
+  color: #24365e !important;
+  font-size: 22px !important;
+  line-height: 1.42 !important;
+}
+.feedback-arrow {
+  width: 42px !important;
+  height: 42px !important;
+  background: rgba(243,238,226,.22) !important;
+  border-color: rgba(243,238,226,.62) !important;
+  color: #f3eee2 !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.feedback-arrow:hover { background: rgba(243,238,226,.4) !important; }
+@media (max-width: 760px) {
+  .feedback-carousel {
+    padding: 22px 0 !important;
+    gap: 15px !important;
+  }
+  .feedback-lane { padding: 0 44px !important; }
+  .feedback-track { gap: 12px !important; }
+  .feedback-card {
+    flex-basis: 340px !important;
+    width: 340px !important;
+    min-height: 178px !important;
+    padding: 18px !important;
+    gap: 13px !important;
+    border-radius: 15px !important;
+  }
+  .feedback-avatar {
+    width: 58px !important;
+    height: 58px !important;
+    flex-basis: 58px !important;
+  }
+  .feedback-person { margin-bottom: 7px !important; }
+  .feedback-person strong { font-size: 19px !important; }
+  .feedback-person span { font-size: 15px !important; }
+  .feedback-card-copy p { font-size: 18px !important; line-height: 1.4 !important; }
+  .feedback-arrow { width: 34px !important; height: 34px !important; }
+}
