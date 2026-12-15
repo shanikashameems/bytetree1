@@ -16,7 +16,7 @@
 @media(max-width:420px){.hero h1{font-size:54px}.hero-actions{align-items:stretch;flex-direction:column}.hero-actions .button{width:100%;justify-content:space-between}.art-frame{aspect-ratio:1.15}.experience-rail{grid-template-columns:1fr}.tile-art{height:220px}.tile-caption h3{font-size:14px}.tile-caption p{font-size:10px}.footer-main{grid-template-columns:1fr}.brand-footer{grid-column:auto}.footer-links{grid-column:1/-1}.footer-bottom{gap:12px}.footer-bottom span:first-child{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}.art-frame img{transform:none}}
 
-/* Refined ByteTree homepage */
+/* Refined ByTree homepage */
 .brand-mark{width:43px;height:43px;display:block;flex:0 0 auto;color:var(--ivory)}
 .brand-word{letter-spacing:-.035em}
 .hero{height:100svh;min-height:820px;padding:130px var(--page-pad) 82px}
@@ -38,7 +38,7 @@
 @media(prefers-reduced-motion:reduce){.albyte-scroll-hint span{animation:none}}
 
 
-/* ByteTree visual refinement — cobalt, ivory and restrained motion */
+/* ByTree visual refinement — cobalt, ivory and restrained motion */
 :root {
   --navy: #1746d1;
   --navy-2: #123bb3;
@@ -1031,7 +1031,7 @@ body.is-loading { overflow: hidden; }
 }
 
 
-/* ByteTree.in visual system: cobalt blue and ivory, with cleaner type hierarchy. */
+/* ByTree.in visual system: cobalt blue and ivory, with cleaner type hierarchy. */
 :root {
   --navy: #1746d1;
   --navy-2: #123bb3;
@@ -1750,7 +1750,7 @@ body.is-loading { overflow: hidden; }
 
 
 /* ------------------------------------------------------------------
-   ByteTree.in — seven-screen content system
+   ByTree.in — seven-screen content system
    Core palette: cobalt blue and ivory. Keep each main section viewport-fit.
 ------------------------------------------------------------------- */
 :root {
@@ -2880,7 +2880,7 @@ body { background: var(--ivory); }
 }
 
 
-/* ByteTree.in hero refinement: word-by-word entrance, restrained type and controls. */
+/* ByTree.in hero refinement: word-by-word entrance, restrained type and controls. */
 .site-header .brand-wordmark,
 .loader-brand-name,
 .loader-brand,
@@ -3479,7 +3479,7 @@ body.page-ready .hero-word-mask:nth-child(5) .hero-title-word { animation-delay:
 }
 
 
-/* ByteTree.in hero spacing: keep the headline position, then set copy and CTA rhythm. */
+/* ByTree.in hero spacing: keep the headline position, then set copy and CTA rhythm. */
 .hero-title {
   margin-bottom: 15px;
 }
@@ -3501,7 +3501,7 @@ body.page-ready .hero-title .hero-word-mask:nth-of-type(5) .hero-title-word { an
 }
 
 
-/* ByteTree.in hero: 25px between headline, paragraph and buttons. */
+/* ByTree.in hero: 25px between headline, paragraph and buttons. */
 .hero-title {
   margin-bottom: 25px;
 }
@@ -8628,7 +8628,7 @@ body.hero-cta-ready .hero-screen .hero-actions .hero-community-cta {
   color: #f3eee2;
 }
 
-/* ByteTree's offer is the single information focus in this section. */
+/* ByTree's offer is the single information focus in this section. */
 .partnership-screen .partnership-details {
   width: 100%;
   min-width: 0;
@@ -10303,7 +10303,7 @@ body.hero-cta-ready .hero-screen .hero-actions .hero-community-cta {
 
 
 
-/* ByteTree global type system: Google Sans throughout the entire site. */
+/* ByTree global type system: Google Sans throughout the entire site. */
 :root {
   --display: "Google Sans", sans-serif;
   --body: "Google Sans", sans-serif;
