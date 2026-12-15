@@ -12720,7 +12720,7 @@ button {
   }
 }
 
-/* Keep the transition from the previous section to the partnership heading within 15px. */
+/* Remove the remaining top gap before the partnership heading. */
 .partnership-screen {
-  padding-top: 15px !important;
+  padding-top: 0 !important;
 }
