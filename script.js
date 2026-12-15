@@ -155,11 +155,26 @@
   const partnershipSection = document.getElementById("partnership");
   if (partnershipSection) {
     const updatePartnershipPhotos = () => {
+      if (window.innerWidth <= 1020) return;
+
       const sectionTop = partnershipSection.getBoundingClientRect().top;
-      const revealPoint = -window.innerHeight * 0.12;
+      const scrollableDistance = Math.max(
+        partnershipSection.offsetHeight - window.innerHeight,
+        1
+      );
+      const sectionProgress = Math.min(
+        1,
+        Math.max(0, -sectionTop / scrollableDistance)
+      );
+      const photoProgress = Math.min(1, sectionProgress / 0.72);
+
+      partnershipSection.style.setProperty(
+        "--partnership-photo-progress",
+        String(photoProgress)
+      );
       partnershipSection.classList.toggle(
         "partnership-second-visible",
-        sectionTop <= revealPoint
+        photoProgress >= 1
       );
     };
 
@@ -168,7 +183,7 @@
     updatePartnershipPhotos();
   }
 
-  // The first campus image stays visible; the second rises over it as the visitor scrolls.
+  // The partnership section stays in view while the second campus image rises over the first.
 
   const metricCounters = Array.from(document.querySelectorAll("[data-counter]"));
   const animateMetric = counter => {
