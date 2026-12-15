@@ -12783,3 +12783,27 @@ button {
     }
   }
 }
+
+
+/* Ensure the partnership call-to-action is visible directly after the four benefits. */
+.partnership-screen .partnership-copy > .partnership-cta {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  position: relative !important;
+  z-index: 5 !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  margin: 22px 0 0 !important;
+  min-height: 56px !important;
+  height: 56px !important;
+  padding: 0 26px !important;
+  background: #1746d1 !important;
+  border: 1px solid #1746d1 !important;
+  color: #f3eee2 !important;
+  text-decoration: none !important;
+  flex: 0 0 auto !important;
+}
+.partnership-screen .partnership-copy {
+  overflow: visible !important;
+}
