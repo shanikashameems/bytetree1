@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=bytree-feedback-carousel-01">
+  <link rel="stylesheet" href="styles.css?v=bytree-mobile-recovery-02">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -34,6 +34,19 @@
     </div>
   </div>
 
+
+  <script>
+    // Safety fallback: never leave the preloader covering the site if the main script fails.
+    window.setTimeout(() => {
+      const preloader = document.getElementById("language-loader");
+      if (preloader) {
+        preloader.classList.add("is-leaving");
+        window.setTimeout(() => preloader.remove(), 1000);
+      }
+      document.body.classList.remove("is-loading");
+      document.body.classList.add("page-ready", "hero-cta-ready");
+    }, 5500);
+  </script>
 
   <header class="site-header" id="top">
     <nav class="nav-shell" aria-label="Main navigation">
@@ -407,6 +420,6 @@
   </main>
 
   
-  <script src="script.js?v=bytree-feedback-carousel-01" defer></script>
+  <script src="script.js?v=bytree-mobile-recovery-02" defer></script>
 </body>
 </html>
