@@ -169,34 +169,33 @@
       } else {
         partnershipSection.classList.add("partnership-second-visible");
       }
-      return;
+    } else {
+      const updatePartnershipPhotos = () => {
+        const sectionTop = partnershipSection.getBoundingClientRect().top;
+        const scrollableDistance = Math.max(
+          partnershipSection.offsetHeight - window.innerHeight,
+          1
+        );
+        const sectionProgress = Math.min(
+          1,
+          Math.max(0, -sectionTop / scrollableDistance)
+        );
+        const photoProgress = Math.min(1, sectionProgress / 0.72);
+
+        partnershipSection.style.setProperty(
+          "--partnership-photo-progress",
+          String(photoProgress)
+        );
+        partnershipSection.classList.toggle(
+          "partnership-second-visible",
+          photoProgress >= 1
+        );
+      };
+
+      window.addEventListener("scroll", updatePartnershipPhotos, { passive: true });
+      window.addEventListener("resize", updatePartnershipPhotos);
+      updatePartnershipPhotos();
     }
-
-    const updatePartnershipPhotos = () => {
-      const sectionTop = partnershipSection.getBoundingClientRect().top;
-      const scrollableDistance = Math.max(
-        partnershipSection.offsetHeight - window.innerHeight,
-        1
-      );
-      const sectionProgress = Math.min(
-        1,
-        Math.max(0, -sectionTop / scrollableDistance)
-      );
-      const photoProgress = Math.min(1, sectionProgress / 0.72);
-
-      partnershipSection.style.setProperty(
-        "--partnership-photo-progress",
-        String(photoProgress)
-      );
-      partnershipSection.classList.toggle(
-        "partnership-second-visible",
-        photoProgress >= 1
-      );
-    };
-
-    window.addEventListener("scroll", updatePartnershipPhotos, { passive: true });
-    window.addEventListener("resize", updatePartnershipPhotos);
-    updatePartnershipPhotos();
   }
 
   // The partnership section stays in view while the second campus image rises over the first.
