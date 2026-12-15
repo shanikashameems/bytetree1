@@ -202,7 +202,7 @@
       if (!firstCard || !loopWidth) return;
 
       const step = (firstCard.getBoundingClientRect().width + 12) / loopWidth;
-      const flowDirection = lane.dataset.direction === "right" ? -1 : 1;
+      const flowDirection = lane.dataset.direction === "right" ? 1 : -1;
       const current = Number(animation.currentTime) || 0;
       const delta = direction * flowDirection * step * duration;
       animation.currentTime = ((current + delta) % duration + duration) % duration;
