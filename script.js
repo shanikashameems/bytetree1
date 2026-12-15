@@ -154,19 +154,21 @@
 
   const partnershipSection = document.getElementById("partnership");
   if (partnershipSection) {
-    if ("IntersectionObserver" in window) {
-      const partnershipRevealObserver = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          partnershipSection.classList.toggle("partnership-is-visible", entry.isIntersecting);
-        });
-      }, { threshold: 0.16 });
-      partnershipRevealObserver.observe(partnershipSection);
-    } else {
-      partnershipSection.classList.add("partnership-is-visible");
-    }
+    const updatePartnershipPhotos = () => {
+      const sectionTop = partnershipSection.getBoundingClientRect().top;
+      const revealPoint = -window.innerHeight * 0.12;
+      partnershipSection.classList.toggle(
+        "partnership-second-visible",
+        sectionTop <= revealPoint
+      );
+    };
+
+    window.addEventListener("scroll", updatePartnershipPhotos, { passive: true });
+    window.addEventListener("resize", updatePartnershipPhotos);
+    updatePartnershipPhotos();
   }
 
-  // Partnership visuals are displayed together; the offer now fits in one screen.
+  // The first campus image stays visible; the second rises over it as the visitor scrolls.
 
   const metricCounters = Array.from(document.querySelectorAll("[data-counter]"));
   const animateMetric = counter => {
