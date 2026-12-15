@@ -12745,29 +12745,3 @@ button {
 .partnership-screen .partnership-photo:after {
   content: none !important;
 }
-
-
-/* Hold the College Partnerships scene in place while its second image animates. */
-@media (min-width: 1021px) {
-  .partnership-screen {
-    position: relative !important;
-    display: block !important;
-    height: 180svh !important;
-    min-height: 180svh !important;
-    max-height: none !important;
-    overflow: visible !important;
-    padding-top: 0 !important;
-    padding-bottom: 0 !important;
-  }
-
-  .partnership-screen .screen-content.partnership-content {
-    position: sticky !important;
-    top: 0;
-    height: 100svh !important;
-    min-height: 100svh !important;
-    max-height: 100svh;
-    padding-top: 0;
-    padding-bottom: 0;
-    overflow: visible;
-  }
-}
