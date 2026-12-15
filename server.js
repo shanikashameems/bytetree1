@@ -17,7 +17,7 @@ app.use((req, res, next) => {
 });
 
 app.get("/health", (_req, res) => {
-  res.status(200).json({ status: "ok", service: "ByteTree website", runtime: "Node.js" });
+  res.status(200).json({ status: "ok", service: "ByTree website", runtime: "Node.js" });
 });
 
 app.use(express.static(ROOT, {
@@ -40,5 +40,5 @@ app.use((_req, res) => {
 });
 
 app.listen(PORT, HOST, () => {
-  console.log("ByteTree is running at http://localhost:" + PORT);
+  console.log("ByTree is running at http://localhost:" + PORT);
 });
