@@ -12745,3 +12745,41 @@ button {
 .partnership-screen .partnership-photo:after {
   content: none !important;
 }
+
+
+/* Keep the desktop partnership section in view while its second photo completes the scroll reveal. */
+@media (min-width: 1021px) {
+  .partnership-screen {
+    height: 200svh !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    position: relative;
+  }
+
+  .partnership-screen .screen-content.partnership-content {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    min-height: 0;
+  }
+
+  .partnership-screen .partnership-photo--two {
+    opacity: var(--partnership-photo-progress, 0) !important;
+    transform: translate3d(
+      0,
+      calc((1 - var(--partnership-photo-progress, 0)) * 105%),
+      0
+    ) scale(.975) !important;
+    transition: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @media (min-width: 1021px) {
+    .partnership-screen .partnership-photo--two {
+      opacity: 1 !important;
+      transform: translate3d(0,0,0) scale(1) !important;
+    }
+  }
+}
