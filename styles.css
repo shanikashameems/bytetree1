@@ -13086,3 +13086,75 @@ button {
 @media (prefers-reduced-motion: reduce) {
   .feedback-track { animation: none !important; }
 }
+
+
+/* Feedback section visual refinement: larger headline, larger cards, cobalt carousel stage. */
+.testimonials-screen { background: #f3eee2 !important; }
+.testimonials-heading {
+  justify-content: flex-start !important;
+  margin-bottom: 25px !important;
+}
+.testimonials-heading .screen-heading {
+  font-size: clamp(53px,5.1vw,71px) !important;
+  line-height: .98 !important;
+  letter-spacing: -.07em !important;
+}
+.feedback-carousel {
+  position: relative;
+  gap: 14px !important;
+  padding: 22px 14px !important;
+  border-radius: 20px;
+  background: #1746d1;
+  box-shadow: 0 16px 38px rgba(23,70,209,.16);
+}
+.feedback-lane { padding: 0 48px !important; }
+.feedback-card {
+  flex-basis: 390px !important;
+  width: 390px !important;
+  min-height: 142px !important;
+  padding: 19px 20px !important;
+  gap: 16px !important;
+  border-radius: 14px !important;
+  box-shadow: 0 7px 22px rgba(18,36,75,.08) !important;
+}
+.feedback-avatar {
+  width: 64px !important;
+  height: 64px !important;
+  flex-basis: 64px !important;
+}
+.feedback-person strong { font-size: 14px !important; }
+.feedback-person span { font-size: 10px !important; }
+.feedback-card-copy p { font-size: 12px !important; line-height: 1.5 !important; }
+.feedback-arrow {
+  background: rgba(243,238,226,.22) !important;
+  border: 1px solid rgba(243,238,226,.5) !important;
+  color: #f3eee2 !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 4px 14px rgba(7,24,83,.12) !important;
+}
+.feedback-arrow:hover { background: rgba(243,238,226,.36) !important; }
+.feedback-disclaimer { color: rgba(18,36,75,.42) !important; }
+@media (max-width: 760px) {
+  .testimonials-heading .screen-heading {
+    font-size: clamp(38px,10vw,52px) !important;
+  }
+  .feedback-carousel {
+    padding: 15px 8px !important;
+    border-radius: 15px;
+  }
+  .feedback-lane { padding: 0 36px !important; }
+  .feedback-card {
+    flex-basis: 300px !important;
+    width: 300px !important;
+    min-height: 124px !important;
+    padding: 14px !important;
+  }
+  .feedback-avatar {
+    width: 52px !important;
+    height: 52px !important;
+    flex-basis: 52px !important;
+  }
+  .feedback-person strong { font-size: 12px !important; }
+  .feedback-card-copy p { font-size: 11px !important; }
+}
