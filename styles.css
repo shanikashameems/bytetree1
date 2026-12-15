@@ -13407,3 +13407,43 @@ button {
     padding-right: 0 !important;
   }
 }
+
+
+/* Slightly smaller feedback cards and ivory-toned side controls. */
+.feedback-card {
+  flex-basis: 410px !important;
+  width: 410px !important;
+  min-height: 160px !important;
+  padding: 18px 20px !important;
+  gap: 14px !important;
+}
+.feedback-avatar {
+  width: 60px !important;
+  height: 60px !important;
+  flex-basis: 60px !important;
+}
+.feedback-arrow {
+  background: rgba(243,238,226,.9) !important;
+  border: 1px solid rgba(23,70,209,.16) !important;
+  color: #1746d1 !important;
+  box-shadow: 0 5px 16px rgba(18,36,75,.12) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.feedback-arrow:hover {
+  background: #f3eee2 !important;
+}
+@media (max-width: 760px) {
+  .feedback-card {
+    flex-basis: 335px !important;
+    width: 335px !important;
+    min-height: 138px !important;
+    padding: 14px !important;
+    gap: 11px !important;
+  }
+  .feedback-avatar {
+    width: 50px !important;
+    height: 50px !important;
+    flex-basis: 50px !important;
+  }
+}
