@@ -1,6 +1,6 @@
-# ByteTree website
+# ByTree website
 
-A premium ByteTree website served by Node.js and Express. The homepage includes a multilingual circular preloader and a scroll-controlled hero video assembled from the supplied 117-frame sequence.
+A premium ByTree website served by Node.js and Express. The homepage includes a multilingual circular preloader and a scroll-controlled hero video assembled from the supplied 117-frame sequence.
 
 ## Requirements
 
@@ -49,7 +49,7 @@ The cobalt-blue preloader:
 - `script.js` — video assembly, download progress, scroll-to-time scrubbing, navigation and reveal effects
 - `server.js` — Node.js Express server
 - `package.json` — scripts and dependencies
-- `assets/logo.webp` — supplied ByteTree logo
+- `assets/logo.webp` — supplied ByTree logo
 - `assets/hero-video-parts/` — ordered video data segments used by the hero
 
 ## Before public launch
