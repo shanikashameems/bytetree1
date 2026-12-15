@@ -13470,3 +13470,14 @@ button {
   .feedback-person span { font-size: 16px !important; }
   .feedback-card-copy p { font-size: 18px !important; line-height: 1.4 !important; }
 }
+
+
+/* Reduce feedback card typography by 8px from the previous sizing. */
+.feedback-person strong { font-size: 16px !important; }
+.feedback-person span { font-size: 12px !important; }
+.feedback-card-copy p { font-size: 14px !important; line-height: 1.45 !important; }
+@media (max-width: 760px) {
+  .feedback-person strong { font-size: 12px !important; }
+  .feedback-person span { font-size: 8px !important; }
+  .feedback-card-copy p { font-size: 10px !important; line-height: 1.4 !important; }
+}
