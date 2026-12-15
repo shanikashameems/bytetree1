@@ -156,10 +156,18 @@
   if (partnershipSection) {
     const updatePartnershipPhotos = () => {
       const sectionTop = partnershipSection.getBoundingClientRect().top;
-      const revealPoint = -window.innerHeight * 0.12;
+      const scrollableDistance = Math.max(
+        partnershipSection.offsetHeight - window.innerHeight,
+        1
+      );
+      const scrollProgress = Math.min(
+        1,
+        Math.max(0, -sectionTop / scrollableDistance)
+      );
+
       partnershipSection.classList.toggle(
         "partnership-second-visible",
-        sectionTop <= revealPoint
+        scrollProgress >= 0.38
       );
     };
 
