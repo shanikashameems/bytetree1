@@ -12724,3 +12724,24 @@ button {
 .partnership-screen {
   padding-top: 0 !important;
 }
+
+/* Partnership image reveal: keep the first image visible and bring the second up on scroll. */
+.partnership-screen .partnership-photo--one {
+  opacity: 1 !important;
+  transform: translate3d(0,0,0) scale(1) !important;
+}
+
+.partnership-screen .partnership-photo--two {
+  opacity: 0 !important;
+  transform: translate3d(0,105%,0) scale(.975) !important;
+  transition: opacity 650ms ease, transform 950ms cubic-bezier(.16,1,.3,1) !important;
+}
+
+.partnership-screen.partnership-second-visible .partnership-photo--two {
+  opacity: 1 !important;
+  transform: translate3d(0,0,0) scale(1) !important;
+}
+
+.partnership-screen .partnership-photo:after {
+  content: none !important;
+}
