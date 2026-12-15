@@ -185,6 +185,33 @@
 
   // The partnership section stays in view while the second campus image rises over the first.
 
+  // Twin feedback marquees: continuous motion never pauses on hover; arrows nudge one card.
+  document.querySelectorAll(".feedback-lane").forEach(lane => {
+    const track = lane.querySelector("[data-feedback-track]");
+    if (!track) return;
+
+    const moveByCard = direction => {
+      const animation = track.getAnimations().find(item => item.effect);
+      if (!animation) return;
+      const timing = animation.effect.getTiming();
+      const duration = Number(timing.duration);
+      if (!Number.isFinite(duration) || duration <= 0) return;
+
+      const firstCard = track.querySelector(".feedback-card");
+      const loopWidth = track.scrollWidth / 2;
+      if (!firstCard || !loopWidth) return;
+
+      const step = (firstCard.getBoundingClientRect().width + 12) / loopWidth;
+      const flowDirection = lane.dataset.direction === "right" ? -1 : 1;
+      const current = Number(animation.currentTime) || 0;
+      const delta = direction * flowDirection * step * duration;
+      animation.currentTime = ((current + delta) % duration + duration) % duration;
+    };
+
+    lane.querySelector(".feedback-arrow--left")?.addEventListener("click", () => moveByCard(-1));
+    lane.querySelector(".feedback-arrow--right")?.addEventListener("click", () => moveByCard(1));
+  });
+
   const metricCounters = Array.from(document.querySelectorAll("[data-counter]"));
   const animateMetric = counter => {
     const target = Number(counter.dataset.counter);
