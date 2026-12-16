@@ -278,6 +278,38 @@
     });
   }
 
+  const aboutScene = document.querySelector(".about-scene");
+  if (aboutScene && !reducedMotion) {
+    let sceneFrame = 0;
+    const updateScene = () => {
+      if (sceneFrame) return;
+      sceneFrame = window.requestAnimationFrame(() => {
+        sceneFrame = 0;
+        const rect = aboutScene.getBoundingClientRect();
+        const visible = rect.bottom > 0 && rect.top < window.innerHeight;
+        if (!visible) return;
+        const progress = (window.innerHeight - rect.top) / (window.innerHeight + rect.height);
+        const lift = Math.sin(progress * Math.PI) * -7;
+        aboutScene.style.setProperty("--scene-lift", lift.toFixed(2) + "px");
+      });
+    };
+    aboutScene.addEventListener("pointermove", event => {
+      if (event.pointerType === "touch") return;
+      const rect = aboutScene.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - .5;
+      const y = (event.clientY - rect.top) / rect.height - .5;
+      aboutScene.style.setProperty("--scene-x", (-y * 4.5).toFixed(2) + "deg");
+      aboutScene.style.setProperty("--scene-y", (x * 5.5).toFixed(2) + "deg");
+    });
+    aboutScene.addEventListener("pointerleave", () => {
+      aboutScene.style.setProperty("--scene-x", "0deg");
+      aboutScene.style.setProperty("--scene-y", "0deg");
+    });
+    window.addEventListener("scroll", updateScene, { passive: true });
+    window.addEventListener("resize", updateScene, { passive: true });
+    updateScene();
+  }
+
   window.addEventListener("scroll", updateHeader, { passive: true });
   updateHeader();
   startLoader();
