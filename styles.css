@@ -13827,3 +13827,93 @@ button {
 @media (prefers-reduced-motion: reduce) {
   .connect-pathway:first-child::after { animation: none; }
 }
+
+
+/* CONNECT polish: tighter section transition and a more expressive mail animation. */
+.connect-screen {
+  margin-top: -30px !important;
+  height: calc(100svh + 30px) !important;
+}
+.connect-copy .screen-heading {
+  font-size: clamp(73px,calc(6.1vw + 15px),103px) !important;
+}
+.connect-pathway:first-child {
+  isolation: isolate;
+  overflow: visible;
+  transition: transform .45s cubic-bezier(.2,.8,.2,1), background .45s ease, padding-left .45s ease;
+}
+.connect-pathway:first-child::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: 0;
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(circle,rgba(23,70,209,.15),rgba(23,70,209,0) 70%);
+  transform: translateY(-50%) scale(.72);
+  opacity: .5;
+  animation: connect-mail-aura 3.2s ease-in-out infinite;
+}
+.connect-pathway:first-child::after {
+  content: "✉";
+  right: 7px;
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(23,70,209,.25);
+  background: rgba(23,70,209,.045);
+  box-shadow: 0 5px 16px rgba(23,70,209,.08);
+  animation: connect-mail-orbit 3.2s cubic-bezier(.4,0,.2,1) infinite;
+}
+.connect-pathway:first-child strong {
+  display: inline-block;
+  background: linear-gradient(100deg,#12244b 0%,#1746d1 42%,#12244b 72%);
+  background-size: 220% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: connect-mail-shimmer 5s ease-in-out infinite;
+}
+.connect-pathway:first-child:hover {
+  transform: translateX(7px);
+  padding-left: 11px;
+  background: linear-gradient(90deg,rgba(23,70,209,.055),transparent 82%);
+}
+.connect-pathway:first-child:hover::after {
+  background: #1746d1;
+  color: #f3eee2;
+  box-shadow: 0 8px 24px rgba(23,70,209,.24);
+}
+@keyframes connect-mail-orbit {
+  0%,100% { transform: translateY(-50%) rotate(0deg) scale(1); }
+  35% { transform: translateY(calc(-50% - 5px)) rotate(-12deg) scale(1.08); }
+  62% { transform: translateY(-50%) rotate(7deg) scale(.98); }
+}
+@keyframes connect-mail-aura {
+  0%,100% { transform: translateY(-50%) scale(.72); opacity: .35; }
+  50% { transform: translateY(-50%) scale(1.28); opacity: .9; }
+}
+@keyframes connect-mail-shimmer {
+  0%,70%,100% { background-position: 100% 50%; }
+  35% { background-position: 0% 50%; }
+}
+@media (max-width: 900px) {
+  .connect-screen {
+    margin-top: 0 !important;
+    height: auto !important;
+  }
+  .connect-copy .screen-heading {
+    font-size: clamp(69px,calc(7.5vw + 15px),91px) !important;
+  }
+}
+@media (max-width: 600px) {
+  .connect-copy .screen-heading {
+    font-size: clamp(61px,calc(12vw + 15px),79px) !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .connect-pathway:first-child::before,
+  .connect-pathway:first-child::after,
+  .connect-pathway:first-child strong { animation: none !important; }
+}
