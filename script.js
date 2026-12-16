@@ -269,12 +269,12 @@
     metricCounters.forEach(animateMetric);
   }
 
-  const joinForm = document.getElementById("join-form");
-  const joinFormNote = document.getElementById("join-form-note");
-  if (joinForm && joinFormNote) {
-    joinForm.addEventListener("submit", event => {
+  const connectForm = document.getElementById("connect-form");
+  const connectFormNote = document.getElementById("connect-form-note");
+  if (connectForm && connectFormNote) {
+    connectForm.addEventListener("submit", event => {
       event.preventDefault();
-      joinFormNote.textContent = "This form is a preview. Submission will be connected in the next step.";
+      connectFormNote.textContent = "Thanks for reaching out. This form is currently a design preview and is not connected to an inbox yet.";
     });
   }
 
