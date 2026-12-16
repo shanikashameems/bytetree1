@@ -13972,3 +13972,50 @@ button {
   }
   .connect-copy .screen-heading { animation: none !important; }
 }
+
+
+/* Human collaboration artwork, contained in the existing empty right column. */
+.about-screen .about-ecosystem-visual {
+  width: 100%;
+  min-width: 0;
+  height: clamp(260px, 39vh, 440px);
+  align-self: center;
+  justify-self: stretch;
+  display: grid;
+  place-items: center;
+  overflow: visible;
+  pointer-events: none;
+  perspective: 1200px;
+}
+.about-screen .about-ecosystem-visual img {
+  display: block;
+  width: min(116%, 720px);
+  max-width: none;
+  max-height: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 24px 24px rgba(18,36,75,.13));
+  transform-origin: 50% 58%;
+  animation: about-human-ecosystem-float 8s ease-in-out infinite;
+  will-change: transform;
+}
+@keyframes about-human-ecosystem-float {
+  0%,100% { transform: translate3d(0,0,0) rotateX(0deg); }
+  50% { transform: translate3d(0,-9px,0) rotateX(1deg); }
+}
+@media (max-width: 1100px) and (min-width: 761px) {
+  .about-screen .about-ecosystem-visual { height: clamp(220px,34vh,350px); }
+  .about-screen .about-ecosystem-visual img { width: 112%; }
+}
+@media (max-width: 760px) {
+  .about-screen .about-ecosystem-visual {
+    width: min(100%, 440px);
+    height: clamp(120px,20svh,175px);
+    margin: 0 auto;
+    overflow: hidden;
+  }
+  .about-screen .about-ecosystem-visual img { width: 100%; max-height: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-screen .about-ecosystem-visual img { animation: none !important; }
+}
