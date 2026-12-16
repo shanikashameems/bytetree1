@@ -13487,7 +13487,7 @@ button {
 .connect-screen {
   position: relative;
   overflow: hidden;
-  background: #12244b;
+  background: linear-gradient(125deg,#1746d1 0%,#123bb3 68%,#0e318f 100%);
   color: #f3eee2;
 }
 .connect-content {
@@ -13645,4 +13645,47 @@ button {
   .connect-panel-heading { margin-bottom: 20px; }
   .connect-panel-heading h3 { font-size: 23px; }
   .connect-copyright { bottom: 14px; }
+}
+
+
+/* CONNECT — align the page with ByTree's cobalt-blue visual system. */
+.connect-screen {
+  background:
+    radial-gradient(ellipse at 12% 18%,rgba(255,255,255,.09),transparent 34%),
+    linear-gradient(125deg,#1746d1 0%,#123bb3 68%,#0e318f 100%);
+}
+.connect-copy .screen-heading {
+  font-size: clamp(58px,6.1vw,88px);
+  line-height: .94;
+  letter-spacing: -.078em;
+}
+.connect-copy .screen-heading em { color: #dce6ff; }
+.connect-pathways { border-top-color: rgba(243,238,226,.28); }
+.connect-pathway { border-bottom-color: rgba(243,238,226,.24); }
+.connect-pathway > span { color: #c6d4ff; }
+.connect-panel {
+  border-color: rgba(243,238,226,.3);
+  background: rgba(8,31,112,.2);
+  box-shadow: 0 24px 70px rgba(4,13,45,.22);
+  backdrop-filter: blur(10px);
+}
+.connect-form input,
+.connect-form select,
+.connect-form textarea {
+  border-color: rgba(243,238,226,.32);
+  background: rgba(243,238,226,.085);
+}
+.connect-form input:focus,
+.connect-form select:focus,
+.connect-form textarea:focus {
+  border-color: #f3eee2;
+  background: rgba(243,238,226,.14);
+}
+.connect-copy .screen-description { color: rgba(243,238,226,.82); }
+.connect-contact-line { border-top-color: rgba(243,238,226,.24); }
+@media (max-width: 900px) {
+  .connect-copy .screen-heading { font-size: clamp(54px,7.5vw,76px); }
+}
+@media (max-width: 600px) {
+  .connect-copy .screen-heading { font-size: clamp(46px,12vw,64px); }
 }
