@@ -14079,3 +14079,40 @@ button {
   .about-scene-art,
   .about-scene-glow { animation: none !important; transition: none !important; }
 }
+
+
+/* Real-human ecosystem artwork: subtle independent platform light and depth motion. */
+.about-scene-art {
+  clip-path: inset(0 0 0 2.2%);
+  filter: drop-shadow(0 30px 26px rgba(25,47,83,.16));
+  animation: about-scene-hover 8.5s ease-in-out infinite, about-scene-depth 12s ease-in-out infinite;
+}
+.about-platform-light {
+  position: absolute;
+  z-index: 1;
+  display: block;
+  width: 20%;
+  height: 12%;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(ellipse,rgba(79,151,255,.22),rgba(79,151,255,.07) 42%,transparent 72%);
+  filter: blur(10px);
+  mix-blend-mode: screen;
+  animation: about-platform-pulse 5.8s ease-in-out infinite;
+}
+.about-platform-hub { left: 48%; top: 11%; animation-delay: -.7s; }
+.about-platform-lab { left: 7%; top: 42%; animation-delay: -2.1s; }
+.about-platform-mentor { right: 4%; top: 42%; animation-delay: -3.4s; }
+.about-platform-studio { left: 39%; bottom: 10%; animation-delay: -4.6s; }
+@keyframes about-platform-pulse {
+  0%,100% { opacity: .25; transform: translateY(3px) scale(.9); }
+  50% { opacity: .9; transform: translateY(-5px) scale(1.12); }
+}
+@keyframes about-scene-depth {
+  0%,100% { filter: drop-shadow(0 30px 26px rgba(25,47,83,.16)); }
+  50% { filter: drop-shadow(0 36px 30px rgba(25,47,83,.20)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-platform-light { animation: none !important; }
+  .about-scene-art { animation: none !important; }
+}
