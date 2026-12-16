@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=bytree-mobile-recovery-02">
+  <link rel="stylesheet" href="styles.css?v=bytree-connect-page-01">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -62,8 +62,7 @@
         <a href="#about">About</a>
         <a href="#partnership">Institutional partnerships</a>
         <a href="#feedback">Feedback</a>
-        <a href="#people">People &amp; team</a>
-        <a class="nav-cta" href="#contact">Contact <span aria-hidden="true">↗</span></a>
+        <a class="nav-cta" href="#connect">Connect <span aria-hidden="true">↗</span></a>
       </div>
     </nav>
   </header>
@@ -369,57 +368,49 @@
       </div>
     </section>
 
-    <section class="screen-section people-screen section-dark" id="people" aria-labelledby="people-title">
-      <div class="screen-content people-content">
-        <div class="founder-side">
-          <p class="section-overline section-overline-light">PEOPLE & TEAM</p>
-          <p class="eyebrow eyebrow-light">The people behind the learning</p>
-          <h2 class="screen-heading" id="people-title">Built by people<br>who believe in <em>sharing.</em></h2>
-          <p class="screen-description screen-description-light">ByTree is shaped by its founders, its Campus Leads and the learners who keep the community moving. Meet the people building it with purpose.</p>
-          <div class="founder-placeholders">
-            <article class="founder-placeholder"><span class="founder-avatar">＋</span><div><strong>Founder profile</strong><small>PHOTO & INTRODUCTION TO BE ADDED</small></div></article>
-            <article class="founder-placeholder"><span class="founder-avatar">＋</span><div><strong>Co-founder profile</strong><small>PHOTO & INTRODUCTION TO BE ADDED</small></div></article>
+    <section class="screen-section connect-screen section-dark" id="connect" aria-labelledby="connect-title">
+      <div class="screen-content connect-content">
+        <div class="connect-copy">
+          <p class="section-overline section-overline-light">CONNECT WITH BYTREE</p>
+          <p class="eyebrow eyebrow-light">Good things begin with a conversation</p>
+          <h2 class="screen-heading" id="connect-title">Let's build<br>something <em>together.</em></h2>
+          <p class="screen-description screen-description-light">Whether you're an institution exploring a technology partnership, a student looking to contribute, or a team with an idea to collaborate on, we'd love to hear from you.</p>
+          <div class="connect-pathways" aria-label="Ways to connect with ByTree">
+            <div class="connect-pathway"><span>01</span><div><strong>Institutional partnerships</strong><small>Bring meaningful technology initiatives to your campus.</small></div></div>
+            <div class="connect-pathway"><span>02</span><div><strong>Campus community</strong><small>Get involved and help build a stronger tech culture.</small></div></div>
+            <div class="connect-pathway"><span>03</span><div><strong>Collaborations</strong><small>Have an idea, event or opportunity worth exploring?</small></div></div>
           </div>
         </div>
-        <div class="join-panel">
-          <div class="join-panel-heading"><span class="section-overline section-overline-light">BE PART OF THE COMMUNITY</span><span class="join-mark">↗</span></div>
-          <h3>Want to build with us?</h3>
-          <p>Tell us a little about yourself and how you would like to contribute.</p>
-          <form class="join-form" id="join-form">
-            <label>Your name<input name="name" type="text" placeholder="Full name" required></label>
-            <label>Email address<input name="email" type="email" placeholder="you@example.com" required></label>
-            <label class="join-form-wide">College / institution<input name="institution" type="text" placeholder="Your institution"></label>
-            <label class="join-form-wide">How would you like to contribute?
-              <select name="interest" required><option value="" selected disabled>Select an area</option><option>Campus Lead</option><option>Technical team</option><option>Teaching / mentoring</option><option>Events and operations</option><option>Other</option></select>
+        <div class="connect-panel">
+          <div class="connect-panel-heading">
+            <div><span class="section-overline section-overline-light">START A CONVERSATION</span><h3>Tell us what you're thinking.</h3></div>
+            <span class="connect-mark" aria-hidden="true">↗</span>
+          </div>
+          <form class="connect-form" id="connect-form">
+            <label>Your name<input name="name" type="text" placeholder="Full name" autocomplete="name" required></label>
+            <label>Email address<input name="email" type="email" placeholder="you@example.com" autocomplete="email" required></label>
+            <label class="connect-form-wide">I’m reaching out about
+              <select name="interest" required>
+                <option value="" selected disabled>Select an area</option>
+                <option>Institutional partnership</option>
+                <option>Campus community</option>
+                <option>Technology collaboration</option>
+                <option>Events and initiatives</option>
+                <option>General enquiry</option>
+              </select>
             </label>
-            <button class="button button-primary join-submit" type="submit">I'm interested <span aria-hidden="true">↗</span></button>
+            <label class="connect-form-wide">Your message<textarea name="message" rows="3" placeholder="A little context about what you have in mind..." required></textarea></label>
+            <button class="button button-primary connect-submit" type="submit">Send an enquiry <span aria-hidden="true">↗</span></button>
           </form>
-          <p class="form-note" id="join-form-note" aria-live="polite">Form submission will be connected in the next step.</p>
+          <p class="connect-form-note" id="connect-form-note" aria-live="polite">This enquiry form is a preview and is not connected yet.</p>
+          <div class="connect-contact-line"><span>Prefer a direct conversation?</span><strong>Official contact details coming soon.</strong></div>
         </div>
       </div>
-    </section>
-
-    <section class="screen-section contact-screen section-dark" id="contact" aria-labelledby="contact-title">
-      <div class="screen-content contact-content">
-        <div class="contact-copy">
-          <p class="section-overline section-overline-light">CONTACT</p>
-          <p class="eyebrow eyebrow-light">Let's start a conversation</p>
-          <h2 class="screen-heading" id="contact-title">Good things<br>start with a <em>hello.</em></h2>
-          <p class="screen-description screen-description-light">Have a question, want to bring a programme to your campus, or interested in joining the community? We'd be glad to hear from you.</p>
-        </div>
-        <div class="contact-details">
-          <p class="contact-placeholder-label">TEMPORARY PLACEHOLDER DETAILS</p>
-          <a href="mailto:hello@ByTree.in"><span>Email</span><strong>hello@ByTree.in</strong><small>Replace with official email</small></a>
-          <a href="tel:+910000000000"><span>Phone</span><strong>+91 00000 00000</strong><small>Replace with official number</small></a>
-          <div><span>Location</span><strong>Nagercoil, Tamil Nadu</strong><small>Update with official address</small></div>
-          <a class="contact-cta" href="#home">Back to the beginning <span aria-hidden="true">↑</span></a>
-        </div>
-      </div>
-      <small class="contact-copyright">© <span id="year">2026</span> ByTree. All rights reserved.</small>
+      <small class="connect-copyright">© <span id="year">2026</span> ByTree. All rights reserved.</small>
     </section>
   </main>
 
   
-  <script src="script.js?v=bytree-mobile-recovery-03" defer></script>
+  <script src="script.js?v=bytree-connect-page-01" defer></script>
 </body>
 </html>
